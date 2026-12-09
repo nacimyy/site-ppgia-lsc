@@ -2,7 +2,7 @@
   "name": "Laboratório de Sistemas Ciberfísicos",
   "short_name": "LSC",
   "institution": "PPGIA / PUCPR",
-  "mission": "Estudar e propor sistemas ciberfísicos que unem computação, sensores e atuadores para interagir com o mundo físico, em aplicações na indústria, na mineração, na agricultura e em cidades inteligentes.",
+  "mission": "Estudar e propor sistemas ciberfísicos que unem computação, sensores e atuadores para interagir com o mundo físico, em aplicações na indústria, na agricultura e em cidades inteligentes.",
   "about": [
     "O grupo visa estudar e propor sistemas ciberfísicos. Um sistema ciberfísico é composto pela junção de técnicas computacionais com o foco em interagir com o mundo físico, seja coletando e processando dados de sensores para a identificação de padrões, ou realizando atuações, como desligar um equipamento ou fechando uma porta, por exemplo.",
     "Para se chegar a este objetivo, é preciso estudar tópicos como sistemas embarcados, IoT, IA, sensores e atuadores, entre outros tópicos correlatos. O grupo possui o Laboratório de Sistemas CiberFísicos onde os alunos podem realizar suas pesquisas.",
@@ -11,28 +11,28 @@
   ],
   "research_lines": [
     {
-      "id": "visao-percepcao-3d",
-      "name": "Visão computacional e percepção 3D",
-      "description": "Sensoriamento por imagem e nuvem de pontos para perceber o ambiente, detectar objetos e monitorar operadores.",
-      "icon": "camera"
-    },
-    {
-      "id": "robotica-veiculos-autonomos",
-      "name": "Robótica móvel e veículos autônomos",
-      "description": "Controle, navegação e mapeamento de robôs, drones e veículos autônomos em tempo real.",
+      "id": "ia-robotica-visao",
+      "name": "Inteligência Artificial, Robótica e Visão Computacional",
+      "description": "Percepção do ambiente por imagem e nuvem de pontos, navegação e controle de robôs móveis, drones e veículos autônomos, e aprendizagem de máquina aplicada a dados de sensores.",
       "icon": "robot"
     },
     {
-      "id": "iot-embarcados",
-      "name": "IoT e sistemas embarcados",
-      "description": "Sensores inteligentes, software embarcado e comunicação por IoT e redes móveis 4G, 5G e 6G.",
+      "id": "iot",
+      "name": "Internet das Coisas (IoT)",
+      "description": "Sensores inteligentes e dispositivos conectados que coletam e processam dados do mundo físico.",
       "icon": "chip"
     },
     {
-      "id": "ia-dados-sensores",
-      "name": "IA aplicada a dados de sensores",
-      "description": "Inteligência artificial e aprendizagem de máquina para reconhecer padrões, fundir dados e apoiar decisões a partir de sensores.",
-      "icon": "chart"
+      "id": "comunicacoes-5g-6g",
+      "name": "Comunicações Sem Fio e Redes Móveis 5G/6G",
+      "description": "Redes sem fio e conectividade móvel 5G e 6G para sistemas ciberfísicos e robôs em tempo real.",
+      "icon": "signal"
+    },
+    {
+      "id": "software-embarcado-simulacao",
+      "name": "Desenvolvimento de Software Embarcado e Ferramentas de Simulação",
+      "description": "Software para sistemas embarcados e ferramentas de simulação para desenvolver e validar sistemas ciberfísicos.",
+      "icon": "code"
     }
   ],
   "partners": [
@@ -53,7 +53,11 @@
     }
   ],
   "contact": {
-    "email": null,
+    "email": [
+      "marco.simoes@pucpr.br",
+      "macelo@ppgia.pucpr.br"
+    ],
+    "phone": "(41) 3271-1669",
     "address": "Pontifícia Universidade Católica do Paraná, Rua Imaculada Conceição, 1155, Prado Velho, Curitiba - PR, 80215-901"
   },
   "links": {
@@ -64,9 +68,8 @@
     "linkedin": ""
   },
   "_todo": [
-    "research_lines: validar as 4 linhas sugeridas; no CNPq as linhas oficiais são 'Comunicações Sem Fio e Redes Móveis 5G/6G', 'Desenvolvimento de Software Embarcado e Ferramentas de Simulação', 'Inteligência Artificial, Robótica e Visão Computacional' e 'Internet das Coisas (IoT)'",
-    "mission: validar a frase de missão",
-    "contact.email: definir o e-mail de contato do laboratório",
+    "research_lines: descrições escritas a partir dos nomes das linhas no CNPq; validar",
+    "contact.email: confirmar 'macelo@ppgia.pucpr.br' (copiado do CNPq, possível erro de digitação de 'marcelo')",
     "links.linkedin: criar ou informar a página do LinkedIn",
     "partners: logos do CNPq e da UTFPR"
   ]

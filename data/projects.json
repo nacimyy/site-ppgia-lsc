@@ -5,9 +5,7 @@
     "short_title": "Percepção e segurança na teleoperação de equipamentos de mineração",
     "status": "em andamento",
     "research_lines": [
-      "visao-percepcao-3d",
-      "robotica-veiculos-autonomos",
-      "ia-dados-sensores"
+      "ia-robotica-visao"
     ],
     "featured": true,
     "image": "./project-assets/mobile-phone-mining/system_architecture.png",
@@ -70,10 +68,9 @@
     "short_title": "Sistemas ciberfísicos para agricultura, indústria e cidades inteligentes",
     "status": null,
     "research_lines": [
-      "robotica-veiculos-autonomos",
-      "visao-percepcao-3d",
-      "iot-embarcados",
-      "ia-dados-sensores"
+      "ia-robotica-visao",
+      "iot",
+      "comunicacoes-5g-6g"
     ],
     "featured": true,
     "image": "./project-assets/gustavo/predicao-direcao.jpeg",
