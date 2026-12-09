@@ -166,16 +166,45 @@ function researchProjects(projects) {
   return list;
 }
 
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('HTTP ' + response.status + ' em ' + url);
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error('Formato inválido em ' + url);
+  return data;
+}
+
+function doiUrl(doi) {
+  return doi ? 'https://doi.org/' + doi : '';
+}
+
+function withPublicationLinks(projects, publications) {
+  const byId = new Map(publications.map(publication => [publication.id, publication]));
+  return projects.map(project => ({
+    ...project,
+    subprojects: (project.subprojects || []).map(subproject => {
+      const publication = byId.get(subproject.publication);
+      if (subproject.publication && !publication) console.warn('Publicação não encontrada:', subproject.publication);
+      if (!publication) return subproject;
+      return {
+        ...subproject,
+        paper_url: subproject.paper_url || doiUrl(publication.doi) || publication.pdf_url,
+        repo_url: subproject.repo_url || publication.repo_url
+      };
+    })
+  }));
+}
+
 async function loadProjects() {
   const container = document.getElementById('projects');
   container.setAttribute('aria-busy', 'true');
   container.replaceChildren(node('p', 'state', 'Carregando projetos…'));
   try {
-    const response = await fetch('./data.json');
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const projects = await response.json();
-    if (!Array.isArray(projects)) throw new Error('Formato de projetos inválido');
-    container.replaceChildren(researchProjects(projects));
+    const [projects, publications] = await Promise.all([
+      fetchJson('./data/projects.json'),
+      fetchJson('./data/publications.json')
+    ]);
+    container.replaceChildren(researchProjects(withPublicationLinks(projects, publications)));
   } catch (error) {
     const state = node('div', 'state');
     state.setAttribute('role', 'alert');

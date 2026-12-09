@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mobile-phone-mining-2026",
+    "title": "Mobile Phone Detection for Mining Teleoperation Safety",
+    "authors": [],
+    "lab_authors": [],
+    "type": "capitulo",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2026,
+    "doi": "10.1007/978-3-032-32023-0_50",
+    "pdf_url": null,
+    "repo_url": "https://github.com/PPGIA-Sistemas-Ciberfisicos/vision-based-operator-monitoring",
+    "dataset": null,
+    "project": "mining-teleoperation-safety",
+    "bibtex": "@incollection{mining2026mobile,\n  title={Mobile Phone Detection for Mining Teleoperation Safety},\n  booktitle={Advances in Intelligent Systems and Computing},\n  doi={10.1007/978-3-032-32023-0_50},\n  year={2026}\n}",
+    "_todo": [
+      "authors e lab_authors: o BibTeX atual não lista os autores",
+      "type: confirmar se é capítulo de livro ou artigo de conferência",
+      "bibtex: completar com autores e páginas"
+    ]
+  },
+  {
+    "id": "perception-autonomous-vehicles-2025",
+    "title": "Perception System for Autonomous Vehicles: Object Detection, Motion Tracking, and Future Position Prediction",
+    "authors": [
+      "Gustavo Andreas Günther",
+      "Pedro Henrique Almeida da Cruz",
+      "João Pedro Barcelos de Assis",
+      "Carlos N. Silla",
+      "Marcelo Eduardo Pellenz",
+      "Marco Antonio Simões Teixeira"
+    ],
+    "lab_authors": [
+      "gustavo-andreas-gunther",
+      "pedro-henrique-almeida-da-cruz",
+      "joao-pedro-barcelos-de-assis",
+      "marcelo-eduardo-pellenz",
+      "marco-antonio-simoes-teixeira"
+    ],
+    "type": "conferencia",
+    "venue": "2025 IEEE International Conference on Industrial Technology (ICIT)",
+    "year": 2025,
+    "doi": "10.1109/ICIT63637.2025.10965297",
+    "pdf_url": null,
+    "repo_url": "https://github.com/PPGIA-Sistemas-Ciberfisicos/lidar_fusion_pkg",
+    "dataset": null,
+    "project": "autonomous-vehicles",
+    "bibtex": "@INPROCEEDINGS{10965297,\n  author={Günther, Gustavo Andreas and Almeida da Cruz, Pedro Henrique and Barcelos de Assis, Joáo Pedro and Silla, Carlos N. and Pellenz, Marcelo Eduardo and Teixeira, Marco Antonio Simões},\n  booktitle={2025 IEEE International Conference on Industrial Technology (ICIT)},\n  title={Perception System for Autonomous Vehicles: Object Detection, Motion Tracking, and Future Position Prediction},\n  year={2025},\n  doi={10.1109/ICIT63637.2025.10965297}}"
+  }
+]

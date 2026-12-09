@@ -1,0 +1,491 @@
+[
+  {
+    "id": "marcelo-eduardo-pellenz",
+    "name": "Marcelo Eduardo Pellenz",
+    "role": "coordenacao",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": "http://lattes.cnpq.br/6834497622047154",
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links (orcid, scholar, github, linkedin)"
+    ]
+  },
+  {
+    "id": "marco-antonio-simoes-teixeira",
+    "name": "Marco Antonio Simões Teixeira",
+    "role": "coordenacao",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": "http://lattes.cnpq.br/3482274885890440",
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links (orcid, scholar, github, linkedin)"
+    ]
+  },
+  {
+    "id": "edgard-jamhour",
+    "name": "Edgard Jamhour",
+    "role": "colaborador",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links"
+    ]
+  },
+  {
+    "id": "luis-fernando-piardi",
+    "name": "Luis Fernando Piardi",
+    "role": "colaborador",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links"
+    ]
+  },
+  {
+    "id": "ricardo-cassiano-nabhen",
+    "name": "Ricardo Cassiano Nabhen",
+    "role": "colaborador",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links"
+    ]
+  },
+  {
+    "id": "rosana-lachowski",
+    "name": "Rosana Lachowski",
+    "role": "colaborador",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links"
+    ]
+  },
+  {
+    "id": "celso-luiz-buiar",
+    "name": "Celso Luiz Buiar",
+    "role": "doutorado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "gustavo-andreas-gunther",
+    "name": "Gustavo Andreas Günther",
+    "role": "doutorado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": "autonomous-vehicles"
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type"
+    ]
+  },
+  {
+    "id": "argemiro-de-oliveira-neto",
+    "name": "Argemiro de Oliveira Neto",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "caio-felipe-trindade-zehnder",
+    "name": "Caio Felipe Trindade Zehnder",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "eduardo-lamy-lopes",
+    "name": "Eduardo Lamy Lopes",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "joao-pedro-barcelos-de-assis",
+    "name": "João Pedro Barcelos de Assis",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "leonardo-augusto-dolvitsch",
+    "name": "Leonardo Augusto Dolvitsch",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "leovegilda-aparecida-de-chaves",
+    "name": "Leovegilda Aparecida de Chaves",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "pedro-henrique-almeida-da-cruz",
+    "name": "Pedro Henrique Almeida da Cruz",
+    "role": "mestrado",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  },
+  {
+    "id": "edvaldo-rodrigues-de-queiroz-junior",
+    "name": "Edvaldo Rodrigues de Queiroz Junior",
+    "role": "colaborador",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "role: no CNPq aparece como estudante de especialização; confirmar a categoria no site",
+      "since",
+      "photo",
+      "bio",
+      "links"
+    ]
+  },
+  {
+    "id": "hiudy-martinhago-carvalho",
+    "name": "Hiudy Martinhago Carvalho",
+    "role": "pibic",
+    "status": "ativo",
+    "since": null,
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": {
+      "title": null,
+      "type": null,
+      "project": null
+    },
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_todo": [
+      "role: no CNPq aparece como estudante de graduação; confirmar se é PIBIC ou PIBITI",
+      "since",
+      "photo",
+      "bio",
+      "links",
+      "advisor",
+      "work.title",
+      "work.type",
+      "work.project"
+    ]
+  }
+]
