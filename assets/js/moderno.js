@@ -1,19 +1,6 @@
 'use strict';
 
-function node(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text) el.textContent = text;
-  return el;
-}
-
-function externalLink(text, url, className) {
-  const link = node('a', className, text);
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  return link;
-}
+// Componentes de projetos. Depende de site.js (node, externalLink, loadData).
 
 let activeFigureDialog;
 
@@ -166,14 +153,6 @@ function researchProjects(projects) {
   return list;
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('HTTP ' + response.status + ' em ' + url);
-  const data = await response.json();
-  if (!Array.isArray(data)) throw new Error('Formato inválido em ' + url);
-  return data;
-}
-
 function doiUrl(doi) {
   return doi ? 'https://doi.org/' + doi : '';
 }
@@ -200,10 +179,8 @@ async function loadProjects() {
   container.setAttribute('aria-busy', 'true');
   container.replaceChildren(node('p', 'state', 'Carregando projetos…'));
   try {
-    const [projects, publications] = await Promise.all([
-      fetchJson('./data/projects.json'),
-      fetchJson('./data/publications.json')
-    ]);
+    const [projects, publications] = await Promise.all([loadData('projects'), loadData('publications')]);
+    if (!Array.isArray(projects) || !Array.isArray(publications)) throw new Error('Formato de dados inválido');
     container.replaceChildren(researchProjects(withPublicationLinks(projects, publications)));
   } catch (error) {
     const state = node('div', 'state');
