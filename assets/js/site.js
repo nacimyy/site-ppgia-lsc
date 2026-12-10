@@ -323,24 +323,13 @@ function buildHeader() {
   header.replaceChildren(bar);
 }
 
-function footerLinks(lab) {
-  const links = lab.links || {};
-  return [
-    { label: 'PPGIA', url: links.ppgia },
-    { label: 'PUCPR', url: links.pucpr },
-    { label: 'Grupo no CNPq', url: links.cnpq },
-    { label: 'GitHub', url: links.github },
-    { label: 'LinkedIn', url: links.linkedin }
-  ].filter(item => item.url);
-}
-
 function buildFooter(lab) {
   const footer = document.querySelector('[data-site-footer]');
   if (!footer) return;
   footer.classList.add('site-footer');
   const content = node('div', 'wrap');
 
-  footerLinks(lab).forEach(item => content.append(externalLink(item.label, item.url)));
+  // Os links institucionais (PPGIA, PUCPR, CNPq, GitHub) ficam na abertura da home.
   const contact = lab.contact || {};
   asList(contact.email).forEach(email => {
     const link = node('a', '', email);

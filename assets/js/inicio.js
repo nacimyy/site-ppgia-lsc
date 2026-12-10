@@ -127,6 +127,44 @@ function renderRecentPublications(publications, people) {
   finish(container, table);
 }
 
+// Ícones simples (traço em currentColor). O do GitHub é a marca oficial.
+const LINK_ICONS = {
+  ppgia: '<path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/>',
+  pucpr: '<path d="M3 10h18L12 4 3 10Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  cnpq: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>'
+};
+
+function linkIcon(key) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = LINK_ICONS[key] || '';
+  return svg;
+}
+
+// Links institucionais na abertura (dados em lab.links).
+function renderHeroLinks(lab) {
+  const container = document.getElementById('links-institucionais');
+  const links = lab.links || {};
+  const items = [['ppgia', 'PPGIA'], ['pucpr', 'PUCPR'], ['cnpq', 'Grupo no CNPq'], ['github', 'GitHub']]
+    .filter(([key]) => links[key]);
+  container.replaceChildren(...items.map(([key, label]) => {
+    const item = node('li');
+    const link = externalLink('', links[key]);
+    link.append(linkIcon(key), node('span', '', label));
+    link.setAttribute('aria-label', label + ' (abre em nova aba)');
+    item.append(link);
+    return item;
+  }));
+}
+
 function renderPartners(lab) {
   finish(document.getElementById('parceiros'), ...asList(lab.partners).map(partner => {
     const item = node('li');
@@ -186,6 +224,7 @@ async function initHome() {
   let lab;
   try {
     lab = await loadData('lab');
+    renderHeroLinks(lab);
     renderAbout(lab);
     renderLines(lab);
     renderPartners(lab);
