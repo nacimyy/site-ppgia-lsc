@@ -1,6 +1,7 @@
 [
   {
     "id": "todo-dataset-edvaldo-luiz",
+    "draft": true,
     "name": "TODO: nome do dataset",
     "description": "TODO: descrição do dataset do Edvaldo e do Luiz.",
     "modality": [],
@@ -8,12 +9,15 @@
     "license": null,
     "url": null,
     "publication": null,
+    "citation": null,
     "project": null,
     "people": ["edvaldo-rodrigues-de-queiroz-junior"],
     "_todo": [
       "Exemplo: substituir pelos dados reais do dataset",
+      "draft: remover (ou pôr false) quando os dados reais estiverem preenchidos; rascunhos não aparecem no site",
       "people: identificar qual 'Luiz' (Celso Luiz Buiar ou Luis Fernando Piardi) e incluir o id",
-      "name, description, modality, size, license, url, publication, project"
+      "name, description, modality, size, license, url, publication, project",
+      "citation: texto de citação do dataset; se ficar null, o site usa o BibTeX da publicação de referência"
     ]
   }
 ]

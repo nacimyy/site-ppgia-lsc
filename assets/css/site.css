@@ -260,7 +260,13 @@ img.avatar { object-fit: cover; padding: 0; }
 .dataset dl div { padding: 10px 0; border-bottom: 1px solid var(--hair); }
 .dataset dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .dataset dd { margin: 4px 0 0; font-size: 14px; }
-.cite { margin-top: 16px; padding: 12px 14px; font: 12px/1.6 var(--mono); background: var(--media-bg); border: 1px solid var(--hair); white-space: pre-wrap; }
+.dataset p.label { margin-top: 16px; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.dataset p.label + .cite { margin-top: 6px; }
+.dataset dd a { color: var(--wine); }
+.dataset .btns { margin-top: 16px; }
+.dataset.is-target { box-shadow: inset 3px 0 0 var(--wine); }
+.dataset { scroll-margin-top: 16px; }
+.cite { overflow-x: auto; margin-top: 16px; padding: 12px 14px; font: 12px/1.6 var(--mono); background: var(--media-bg); border: 1px solid var(--hair); white-space: pre-wrap; }
 
 /* Rodapé */
 .site-footer { margin-top: 64px; background: var(--graphite); color: var(--on-dark-muted); font: 12px var(--mono); }
