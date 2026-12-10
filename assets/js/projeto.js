@@ -106,10 +106,30 @@ function teamGrid(project, people) {
   return grid;
 }
 
+// Primeira mídia do resultado: imagem (abre em tamanho original numa nova
+// aba), arquivo de vídeo (MP4, WebM, Ogg) ou vídeo incorporado (YouTube, Vimeo).
 function resultMedia(result) {
-  const media = asList(result.media).find(item => item.type === 'image' && item.url);
+  const media = asList(result.media).find(item => item.url);
   if (!media) return null;
-  // A imagem abre em tamanho original numa nova aba.
+  if (media.type === 'video') {
+    const box = node('div', 'result-media result-video');
+    const isFile = /\.(mp4|webm|ogg|ogv)(?:[?#]|$)/i.test(media.url);
+    const player = node(isFile ? 'video' : 'iframe');
+    player.src = media.url;
+    if (isFile) {
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = 'metadata';
+      player.setAttribute('aria-label', 'Vídeo: ' + result.title);
+      player.addEventListener('error', () => box.remove(), { once: true });
+    } else {
+      player.title = 'Vídeo: ' + result.title;
+      player.allowFullscreen = true;
+      player.loading = 'lazy';
+    }
+    box.append(player);
+    return box;
+  }
   const link = externalLink('', media.url, 'result-media');
   link.setAttribute('aria-label', 'Abrir a figura em tamanho original: ' + result.title);
   const image = node('img');

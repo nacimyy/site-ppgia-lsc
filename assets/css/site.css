@@ -236,6 +236,8 @@ img.avatar { object-fit: cover; padding: 0; }
 .works th:nth-child(3) { width: 30%; }
 .result-media { display: block; min-width: 0; }
 .result.no-media { grid-template-columns: minmax(0, 1fr); }
+.result-video { display: grid; place-items: center; background: var(--media-bg); border-right: 1px solid var(--line); }
+.result-video video, .result-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
 .result .caption { font-size: 12px; color: var(--muted); }
 .result .btns { margin-top: auto; padding-top: 8px; }
 .list-check li { position: relative; padding: 6px 0 6px 22px; }
@@ -303,7 +305,7 @@ img.avatar { object-fit: cover; padding: 0; }
   .two-col { grid-template-columns: minmax(0, 1fr); }
   .meta-table { grid-template-columns: minmax(0, 1fr); }
   .result { grid-template-columns: minmax(0, 1fr); }
-  .result img { border-right: 0; border-bottom: 1px solid var(--line); }
+  .result img, .result-video { border-right: 0; border-bottom: 1px solid var(--line); }
   .alumni { columns: 2; }
 }
 @media (max-width: 560px) {
