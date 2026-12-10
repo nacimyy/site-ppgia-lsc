@@ -230,7 +230,8 @@ function projectCard(project, ctx, options = {}) {
 }
 
 // Lista de publicações agrupada por ano, do mais recente para o mais antigo.
-function publicationsByYear(publications, ctx) {
+// headingTag: 'h2' quando os anos são as seções principais da página.
+function publicationsByYear(publications, ctx, headingTag = 'h3') {
   const years = new Map();
   [...publications].sort((a, b) => (b.year || 0) - (a.year || 0)).forEach(publication => {
     const year = publication.year || 's.d.';
@@ -242,7 +243,7 @@ function publicationsByYear(publications, ctx) {
     const row = node('div', 'year');
     const list = node('div');
     list.append(...items.map(item => publicationItem(item, ctx)));
-    row.append(node('h3', '', String(year)), list);
+    row.append(node(headingTag, '', String(year)), list);
     block.append(row);
     return block;
   });

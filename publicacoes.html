@@ -9,21 +9,23 @@
   <link rel="icon" href="./laboratory.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/site.css">
   <script src="./assets/js/site.js" defer></script>
+  <script src="./assets/js/publicacoes.js" defer></script>
 </head>
 <body data-page="publicacoes">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header" data-site-header>
     <noscript><div class="wrap bar"><a class="id" href="./index.html"><img src="./laboratory.png" alt="" width="64" height="64"><span><b>Laboratório de Sistemas Ciberfísicos</b><small>PPGIA / PUCPR · CPS-LAB</small></span></a><nav class="nav" aria-label="Menu principal"><ul><li><a href="./index.html">Início</a></li><li><a href="./pesquisadores.html">Pesquisadores</a></li><li><a href="./projetos.html">Projetos</a></li><li><a href="./publicacoes.html" aria-current="page">Publicações</a></li><li><a href="./datasets.html">Datasets</a></li><li><a href="./index.html#contato">Contato</a></li></ul></nav></div></noscript>
   </header>
-  <main id="conteudo">
-    <div class="wrap">
-      <div class="page-head">
-        <p class="crumbs"><a href="./index.html">Início</a> / Publicações</p>
-        <h1>Publicações</h1>
-        <p class="lead">Artigos, capítulos, dissertações e teses do laboratório.</p>
-      </div>
-      <p class="empty">Página em construção.</p>
+  <main id="conteudo" class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="./index.html">Início</a> / Publicações</p>
+      <h1>Publicações</h1>
+      <p class="lead">Artigos, capítulos, dissertações e teses do laboratório, do mais recente para o mais antigo. Membros do lab aparecem em destaque.</p>
     </div>
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar publicações" hidden></div>
+    <p class="visually-hidden" id="contagem" role="status" aria-live="polite"></p>
+    <div class="pub-list" id="publicacoes" aria-busy="true"><p class="empty" role="status">Carregando publicações…</p></div>
+    <noscript><p class="empty">Ative o JavaScript para ver as publicações ou consulte <a href="./data/publications.json">data/publications.json</a>.</p></noscript>
   </main>
   <footer data-site-footer></footer>
 </body>

@@ -168,6 +168,10 @@ td.type { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .05
 .year-block .year { border-top: 1px solid var(--line); }
 .year-block + .year-block .year { border-top: 0; }
 .filters + .year-block { margin-top: 24px; }
+.pub-list { margin-top: 24px; }
+.filter label { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.pub.is-target { box-shadow: inset 3px 0 0 var(--wine); }
+.pub { scroll-margin-top: 16px; }
 .pub { padding: 20px 24px; border-bottom: 1px solid var(--hair); }
 .pub:last-child { border-bottom: 0; }
 .pub .ref { font-size: 15px; }
