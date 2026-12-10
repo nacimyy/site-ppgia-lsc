@@ -487,5 +487,376 @@
       "work.type",
       "work.project"
     ]
+  },
+  {
+    "id": "carlos-marcelo-pedroso",
+    "name": "Carlos Marcelo Pedroso",
+    "role": "colaborador",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "destino",
+      "links"
+    ]
+  },
+  {
+    "id": "manoel-camillo-de-oliveira-penna-neto",
+    "name": "Manoel Camillo de Oliveira Penna Neto",
+    "role": "colaborador",
+    "status": "egresso",
+    "since": null,
+    "until": "2023-10-31",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "destino",
+      "links"
+    ]
+  },
+  {
+    "id": "mauro-sergio-pereira-fonseca",
+    "name": "Mauro Sergio Pereira Fonseca",
+    "role": "colaborador",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "destino",
+      "links"
+    ]
+  },
+  {
+    "id": "allan-da-silva-espindola",
+    "name": "Allan da Silva Espindola",
+    "role": "estudante",
+    "status": "egresso",
+    "since": "2017-11-07",
+    "until": "2023-09-21",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "elieser-botelho-manhas-junior",
+    "name": "Elieser Botelho Manhas Junior",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2017-11-07",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "flavia-leticia-de-mattos",
+    "name": "Flavia Leticia de Mattos",
+    "role": "estudante",
+    "status": "egresso",
+    "since": "2021-06-30",
+    "until": "2024-02-27",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "francisco-carlos-de-lima-pereira",
+    "name": "Francisco Carlos de Lima Pereira",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "karine-midori-nacano",
+    "name": "Karine Midori Nacano",
+    "role": "estudante",
+    "status": "egresso",
+    "since": "2021-06-30",
+    "until": "2024-02-27",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "manfred-heil-junior",
+    "name": "Manfred Heil Junior",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "marcelo-riedi",
+    "name": "Marcelo Riedi",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "marcio-luiz-ferreira-miguel",
+    "name": "Márcio Luiz Ferreira Miguel",
+    "role": "estudante",
+    "status": "egresso",
+    "since": "2017-11-07",
+    "until": "2021-06-30",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "marcos-heyse-pereira",
+    "name": "Marcos Heyse Pereira",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2017-11-07",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "mauricio-henning",
+    "name": "Mauricio Henning",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "murilo-koubay-do-amaral",
+    "name": "Murilo Koubay do Amaral",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2016-10-26",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
+  },
+  {
+    "id": "wagner-carlos-mariani",
+    "name": "Wagner Carlos Mariani",
+    "role": "estudante",
+    "status": "egresso",
+    "since": null,
+    "until": "2020-01-29",
+    "advisor": null,
+    "photo": null,
+    "bio": null,
+    "work": null,
+    "links": {
+      "lattes": null,
+      "orcid": null,
+      "scholar": null,
+      "github": null,
+      "linkedin": null
+    },
+    "_source": "Egressos no espelho do grupo no CNPq (datas de participação no grupo)",
+    "_todo": [
+      "since (o CNPq não informa a data de entrada)",
+      "nível (mestrado, doutorado ou IC) e destino",
+      "links"
+    ]
   }
 ]

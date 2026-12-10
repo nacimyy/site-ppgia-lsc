@@ -66,7 +66,8 @@ const ROLE_LABELS = {
   colaborador: 'colaborador(a)',
   doutorado: 'doutorado',
   mestrado: 'mestrado',
-  pibic: 'iniciação científica (PIBIC)'
+  pibic: 'iniciação científica (PIBIC)',
+  estudante: 'estudante'
 };
 
 function twoDigits(value) {
