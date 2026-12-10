@@ -3,39 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ciência conectada à indústria. Explore os projetos, publicações e parcerias do Laboratório de Sistemas Ciberfísicos do PPGIA PUC-PR.">
+  <meta name="description" content="Laboratório de Sistemas Ciberfísicos do PPGIA / PUCPR: pesquisa em inteligência artificial, robótica, IoT e redes 5G/6G aplicadas à indústria, à agricultura e a cidades inteligentes.">
   <meta name="theme-color" content="#781d32">
-  <title>Laboratório de Sistemas Ciberfísicos — PPGIA / PUC-PR</title>
+  <title>Laboratório de Sistemas Ciberfísicos — PPGIA / PUCPR</title>
   <link rel="icon" href="./laboratory.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/site.css">
-  <link rel="stylesheet" href="./assets/css/moderno.css">
   <script src="./assets/js/site.js" defer></script>
-  <script src="./assets/js/moderno.js" defer></script>
+  <script src="./assets/js/inicio.js" defer></script>
 </head>
 <body data-page="inicio">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header" data-site-header>
     <noscript><div class="wrap bar"><a class="id" href="./index.html"><img src="./laboratory.png" alt="" width="64" height="64"><span><b>Laboratório de Sistemas Ciberfísicos</b><small>PPGIA / PUCPR · CPS-LAB</small></span></a><nav class="nav" aria-label="Menu principal"><ul><li><a href="./index.html" aria-current="page">Início</a></li><li><a href="./pesquisadores.html">Pesquisadores</a></li><li><a href="./projetos.html">Projetos</a></li><li><a href="./publicacoes.html">Publicações</a></li><li><a href="./datasets.html">Datasets</a></li><li><a href="./index.html#contato">Contato</a></li></ul></nav></div></noscript>
   </header>
-  <main id="conteudo">
-    <h1 class="visually-hidden">Laboratório de Sistemas Ciberfísicos — PPGIA / PUCPR</h1>
-    <section id="projetos" class="portfolio wrap" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Projetos e resultados</h2>
-        <p>Pesquisas do laboratório, suas publicações e repositórios.</p>
-      </div>
-      <div id="projects" aria-busy="true"><p class="state" role="status">Carregando projetos…</p></div>
-      <noscript><p class="state">Ative o JavaScript para visualizar os projetos ou <a href="./data/projects.json">consulte os dados do portfólio</a>.</p></noscript>
+  <main id="conteudo" class="wrap">
+    <div class="hero">
+      <p class="tag">// sistemas ciberfísicos · desde 2005</p>
+      <h1>Sensores, robôs e IA conectados ao mundo físico.</h1>
+      <p class="lead">Estudamos e propomos sistemas ciberfísicos que unem computação, sensores e atuadores, com aplicações na indústria, na agricultura e em cidades inteligentes.</p>
+      <div class="btns"><a class="btn btn-wine" href="./projetos.html">Ver projetos →</a><a class="btn" href="./publicacoes.html">Ver publicações →</a></div>
+    </div>
+
+    <section class="metrics" aria-labelledby="metricas-titulo">
+      <h2 id="metricas-titulo">// Métricas do laboratório</h2>
+      <dl class="stats" id="metricas" aria-busy="true"></dl>
     </section>
-    <section id="laboratorio" class="about" aria-labelledby="lab-title">
-      <div class="wrap about-layout">
-      <h2 id="lab-title">Objetivos do grupo</h2>
-      <div>
-        <p>O grupo visa estudar e propor sistemas ciberfísicos. Um sistema ciberfísico é composto pela junção de técnicas computacionais com o foco em interagir com o mundo físico, seja coletando e processando dados de sensores para a identificação de padrões, ou realizando atuações, como desligar um equipamento ou fechando uma porta, por exemplo.</p>
-        <p>Para se chegar a este objetivo, é preciso estudar tópicos como sistemas embarcados, IoT, IA, sensores e atuadores, entre outros tópicos correlatos. O grupo possui o Laboratório de Sistemas CiberFísicos onde os alunos podem realizar suas pesquisas.</p>
-      </div>
-      </div>
+
+    <section aria-labelledby="sobre-titulo">
+      <div class="shead"><h2 id="sobre-titulo">Sobre o grupo</h2><span>desde 2005 · CNPq</span></div>
+      <div class="panel two-col" id="sobre" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
     </section>
+
+    <section aria-labelledby="linhas-titulo">
+      <div class="shead"><h2 id="linhas-titulo">Linhas de pesquisa</h2></div>
+      <div class="grid" id="linhas" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
+    </section>
+
+    <section aria-labelledby="projetos-titulo">
+      <div class="shead"><h2 id="projetos-titulo">Projetos em destaque</h2><span><a href="./projetos.html">todos os projetos →</a></span></div>
+      <div class="grid two" id="projetos-destaque" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
+    </section>
+
+    <section aria-labelledby="publicacoes-titulo">
+      <div class="shead"><h2 id="publicacoes-titulo">Publicações recentes</h2><span><a href="./publicacoes.html">todas as publicações →</a></span></div>
+      <div class="table-slot" id="publicacoes-recentes" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
+    </section>
+
+    <section aria-labelledby="parceiros-titulo">
+      <div class="shead"><h2 id="parceiros-titulo">Parceiros e financiadores</h2></div>
+      <ul class="partners" id="parceiros" aria-busy="true"></ul>
+    </section>
+
+    <section id="contato" aria-labelledby="contato-titulo">
+      <div class="shead"><h2 id="contato-titulo">Contato e como participar</h2></div>
+      <div class="panel two-col contact" id="contato-dados" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
+    </section>
+    <noscript><p class="empty">Ative o JavaScript para ver os dados do laboratório ou consulte os arquivos em <a href="./data/lab.json">data/</a>.</p></noscript>
   </main>
   <footer data-site-footer></footer>
 </body>
