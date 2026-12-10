@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projetos de pesquisa do laboratório. Laboratório de Sistemas Ciberfísicos do PPGIA / PUCPR.">
+  <meta name="description" content="Projetos de pesquisa do laboratório, com parceiros, período, resultados e trabalhos de estudantes. Laboratório de Sistemas Ciberfísicos do PPGIA / PUCPR.">
   <meta name="theme-color" content="#781d32">
   <title>Projetos — Laboratório de Sistemas Ciberfísicos — PPGIA / PUCPR</title>
   <link rel="icon" href="./laboratory.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/site.css">
   <script src="./assets/js/site.js" defer></script>
+  <script src="./assets/js/projetos.js" defer></script>
 </head>
 <body data-page="projetos">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header" data-site-header>
     <noscript><div class="wrap bar"><a class="id" href="./index.html"><img src="./laboratory.png" alt="" width="64" height="64"><span><b>Laboratório de Sistemas Ciberfísicos</b><small>PPGIA / PUCPR · CPS-LAB</small></span></a><nav class="nav" aria-label="Menu principal"><ul><li><a href="./index.html">Início</a></li><li><a href="./pesquisadores.html">Pesquisadores</a></li><li><a href="./projetos.html" aria-current="page">Projetos</a></li><li><a href="./publicacoes.html">Publicações</a></li><li><a href="./datasets.html">Datasets</a></li><li><a href="./index.html#contato">Contato</a></li></ul></nav></div></noscript>
   </header>
-  <main id="conteudo">
-    <div class="wrap">
-      <div class="page-head">
-        <p class="crumbs"><a href="./index.html">Início</a> / Projetos</p>
-        <h1>Projetos</h1>
-        <p class="lead">Projetos de pesquisa do laboratório.</p>
-      </div>
-      <p class="empty">Página em construção.</p>
+  <main id="conteudo" class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="./index.html">Início</a> / Projetos</p>
+      <h1>Projetos</h1>
+      <p class="lead">Projetos de pesquisa do laboratório, com parceiros, período e resultados.</p>
     </div>
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar projetos" hidden></div>
+    <p class="visually-hidden" id="contagem" role="status" aria-live="polite"></p>
+    <div class="grid two flush" id="projetos" aria-busy="true"><p class="state" role="status">Carregando projetos…</p></div>
+
+    <section aria-labelledby="trabalhos-titulo">
+      <div class="shead"><h2 id="trabalhos-titulo">Trabalhos em andamento</h2><span>PIBIC · mestrado · doutorado</span></div>
+      <div class="table-slot" id="trabalhos" aria-busy="true"><p class="state" role="status">Carregando…</p></div>
+    </section>
+    <noscript><p class="empty">Ative o JavaScript para ver os projetos ou consulte <a href="./data/projects.json">data/projects.json</a>.</p></noscript>
   </main>
   <footer data-site-footer></footer>
 </body>

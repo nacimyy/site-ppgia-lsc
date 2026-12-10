@@ -1,40 +1,11 @@
 'use strict';
 
 // Página inicial: preenche as seções do index.html a partir de ./data/*.json.
-// Depende de site.js (node, externalLink, loadData, asList).
+// Depende de site.js (utilitários de DOM e de dados).
 
-const PUBLICATION_TYPES = {
-  periodico: 'periódico',
-  conferencia: 'conferência',
-  capitulo: 'capítulo',
-  dissertacao: 'dissertação',
-  tese: 'tese'
-};
 const RESEARCHER_ROLES = ['coordenacao', 'colaborador'];
 const STUDENT_ROLES = ['doutorado', 'mestrado', 'pibic'];
 const RECENT_PUBLICATIONS = 5;
-
-function twoDigits(value) {
-  return String(value).padStart(2, '0');
-}
-
-function lineCode(lines, id) {
-  const index = lines.findIndex(line => line.id === id);
-  return index < 0 ? '' : 'LP-' + twoDigits(index + 1);
-}
-
-function finish(container, ...children) {
-  container.replaceChildren(...children);
-  container.setAttribute('aria-busy', 'false');
-}
-
-function showError(container, message) {
-  // Dentro de <dl> e <ul> só valem <div> e <li>.
-  const tag = { DL: 'div', UL: 'li' }[container.tagName] || 'p';
-  const state = node(tag, 'state error', message);
-  state.setAttribute('role', 'alert');
-  finish(container, state);
-}
 
 // Métricas: contam só registros ativos.
 function renderMetrics(people, projects, publications) {
@@ -74,48 +45,12 @@ function renderLines(lab) {
   }));
 }
 
-function projectCode(project, index) {
-  const parts = ['PRJ-' + twoDigits(index + 1)];
-  const period = asList(project.metadata).find(item => item.label === 'Período');
-  const years = period ? period.value.match(/\d{4}/g) : null;
-  if (years) parts.push([...new Set(years)].join('–'));
-  if (project.partner && project.partner.name) parts.push(project.partner.name.split(/\s+/)[0]);
-  return parts.join(' · ');
-}
-
 function renderFeaturedProjects(projects, lab) {
-  const lines = asList(lab.research_lines);
-  const featured = projects.map((project, index) => ({ project, index })).filter(item => item.project.featured);
+  const ctx = { projects, lines: asList(lab.research_lines) };
+  const featured = projects.filter(project => project.featured);
   const container = document.getElementById('projetos-destaque');
-  if (!featured.length) {
-    finish(container, node('p', 'state', 'Nenhum projeto em destaque no momento.'));
-    return;
-  }
-  finish(container, ...featured.map(({ project, index }) => {
-    const article = node('article');
-    const card = node('a', 'cell proj');
-    card.href = './projeto.html?id=' + encodeURIComponent(project.id);
-    if (project.image) {
-      const image = node('img');
-      image.src = project.image;
-      image.alt = '';
-      image.loading = 'lazy';
-      image.addEventListener('error', () => image.remove(), { once: true });
-      card.append(image);
-    }
-    const body = node('div', 'body');
-    const chips = node('div', 'chips');
-    if (project.status) chips.append(node('span', 'chip on', project.status));
-    asList(project.research_lines).forEach(id => {
-      const code = lineCode(lines, id);
-      if (code) chips.append(node('span', 'chip', code));
-    });
-    body.append(node('p', 'code', projectCode(project, index)), node('h3', '', project.short_title || project.title));
-    if (chips.childElementCount) body.append(chips);
-    card.append(body);
-    article.append(card);
-    return article;
-  }));
+  if (!featured.length) finish(container, node('p', 'state', 'Nenhum projeto em destaque no momento.'));
+  else finish(container, ...featured.map(project => projectCard(project, ctx)));
 }
 
 function surname(name) {
@@ -139,15 +74,6 @@ function reference(publication, people) {
   return ref;
 }
 
-function copyBibtex(button, bibtex) {
-  navigator.clipboard.writeText(bibtex).then(() => {
-    button.textContent = '[copiado]';
-    setTimeout(() => { button.textContent = '[bib]'; }, 2000);
-  }).catch(() => {
-    button.textContent = '[erro]';
-  });
-}
-
 function publicationLinks(publication) {
   const cell = node('td', 'lk');
   const links = node('div', 'links');
@@ -156,14 +82,14 @@ function publicationLinks(publication) {
     link.setAttribute('aria-label', label + ': ' + publication.title);
     links.append(link);
   };
-  if (publication.doi) add('[doi]', 'https://doi.org/' + publication.doi, 'DOI');
+  if (publication.doi) add('[doi]', doiUrl(publication.doi), 'DOI');
   if (publication.pdf_url) add('[pdf]', publication.pdf_url, 'PDF');
   if (publication.repo_url) add('[code]', publication.repo_url, 'Código');
   if (publication.bibtex && navigator.clipboard) {
     const button = node('button', 'link-btn', '[bib]');
     button.type = 'button';
     button.setAttribute('aria-label', 'Copiar BibTeX: ' + publication.title);
-    button.addEventListener('click', () => copyBibtex(button, publication.bibtex));
+    button.addEventListener('click', () => copyText(button, publication.bibtex, '[copiado]'));
     links.append(button);
   }
   cell.append(links);
