@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposta A: Acadêmico minimalista — Laboratório de Sistemas Ciberfísicos</title>
+  <link rel="icon" href="../laboratory.png" type="image/png">
+  <style>
+    :root { --wine: #781d32; --ink: #222126; --muted: #5f5c64; --line: #e6e3e7; --paper: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1, h2, h3 { font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif; font-weight: 500; letter-spacing: -.01em; margin: 0; }
+    p { margin: 0; }
+    a { color: var(--wine); text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+    .wrap { width: min(880px, calc(100% - 40px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 28px 20px; }
+    .lab { color: var(--ink); text-decoration: none; font-family: "Iowan Old Style", Charter, Georgia, serif; font-size: 22px; }
+    .lab small { display: block; color: var(--muted); font: 13px/1.4 -apple-system, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--wine); text-decoration: underline; }
+    .intro { padding-block: 72px 56px; border-bottom: 1px solid var(--line); }
+    .intro h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.15; max-width: 18ch; }
+    .intro p { margin-top: 24px; max-width: 60ch; color: var(--muted); font-size: 19px; }
+    .intro .links { margin-top: 28px; display: flex; gap: 24px; font-size: 16px; }
+    section { padding-block: 56px; border-bottom: 1px solid var(--line); }
+    section > h2 { font-size: 28px; margin-bottom: 28px; }
+    .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin: 0; padding: 0; list-style: none; }
+    .lines h3 { font-size: 19px; }
+    .lines p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding-block: 24px; border-top: 1px solid var(--line); }
+    .entry:first-of-type { border-top: 0; padding-top: 0; }
+    .entry img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+    .entry h3 { font-size: 21px; line-height: 1.35; }
+    .entry h3 a { color: var(--ink); text-decoration: none; }
+    .entry h3 a:hover { color: var(--wine); text-decoration: underline; }
+    .meta { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .entry p.summary { margin-top: 10px; font-size: 16px; }
+    ol.refs { margin: 0; padding-left: 1.4em; }
+    ol.refs li { padding-left: 8px; margin-bottom: 18px; font-size: 16px; }
+    ol.refs li::marker { color: var(--muted); font-size: 14px; }
+    .refs .venue { font-style: italic; }
+    .refs .actions { display: flex; gap: 16px; margin-top: 4px; font-size: 14px; }
+    footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
+    footer .cols { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    @media (max-width: 640px) {
+      .lines { grid-template-columns: 1fr; }
+      .entry { grid-template-columns: 1fr; gap: 14px; }
+      .entry img { max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="lab" href="#">Laboratório de Sistemas Ciberfísicos<small>PPGIA · PUCPR</small></a>
+      <nav aria-label="Menu principal"><ul>
+        <li><a href="#" aria-current="page">Início</a></li><li><a href="#">Pesquisadores</a></li><li><a href="#">Projetos</a></li><li><a href="#">Publicações</a></li><li><a href="#">Datasets</a></li><li><a href="#contato">Contato</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <h1>Computação que interage com o mundo físico.</h1>
+      <p>Estudamos e propomos sistemas ciberfísicos que unem computação, sensores e atuadores, com aplicações na indústria, na agricultura e em cidades inteligentes.</p>
+      <p class="links"><a href="#">Ver projetos →</a><a href="#">Ver publicações →</a></p>
+    </div>
+    <section class="wrap" aria-labelledby="l">
+      <h2 id="l">Linhas de pesquisa</h2>
+      <ul class="lines">
+        <li><h3>Inteligência Artificial, Robótica e Visão Computacional</h3><p>Percepção por imagem e nuvem de pontos, navegação de robôs móveis e aprendizagem de máquina aplicada a sensores.</p></li>
+        <li><h3>Internet das Coisas (IoT)</h3><p>Sensores inteligentes e dispositivos conectados que coletam e processam dados do mundo físico.</p></li>
+        <li><h3>Comunicações Sem Fio e Redes Móveis 5G/6G</h3><p>Redes sem fio e conectividade móvel para sistemas ciberfísicos em tempo real.</p></li>
+        <li><h3>Software Embarcado e Ferramentas de Simulação</h3><p>Software para sistemas embarcados e simulação para desenvolver e validar sistemas.</p></li>
+      </ul>
+    </section>
+    <section class="wrap" aria-labelledby="p">
+      <h2 id="p">Projetos em destaque</h2>
+      <article class="entry"><img src="../project-assets/mobile-phone-mining/system_architecture.png" alt="Arquitetura do sistema de monitoramento do operador"><div><h3><a href="#">Percepção e segurança na teleoperação de equipamentos de mineração</a></h3><p class="meta">Em andamento · 2025–2027 · Parceria Teleop Technologies · CNPq MAI/DAI</p><p class="summary">Visão computacional e robótica aplicadas à mineração para aumentar a segurança de operações remotas em equipamentos de grande porte.</p></div></article>
+      <article class="entry"><img src="../project-assets/gustavo/predicao-direcao.jpeg" alt="Objetos detectados por LiDAR com vetores de direção previstos"><div><h3><a href="#">Sistemas ciberfísicos para agricultura, indústria e cidades inteligentes</a></h3><p class="meta">Robótica móvel · Sensoriamento · IoT</p><p class="summary">Técnicas de sensoriamento e robótica móvel para digitalizar e interagir com o mundo real.</p></div></article>
+    </section>
+    <section class="wrap" aria-labelledby="pub">
+      <h2 id="pub">Publicações recentes</h2>
+      <ol class="refs">
+        <li>Mobile Phone Detection for Mining Teleoperation Safety. <span class="venue">Advances in Intelligent Systems and Computing</span>, 2026.<div class="actions"><a href="#">DOI</a><a href="#">Código</a><a href="#">BibTeX</a></div></li>
+        <li><strong>G. A. Günther</strong>, <strong>P. H. A. da Cruz</strong>, <strong>J. P. B. de Assis</strong>, C. N. Silla, <strong>M. E. Pellenz</strong>, <strong>M. A. S. Teixeira</strong>. Perception System for Autonomous Vehicles: Object Detection, Motion Tracking, and Future Position Prediction. <span class="venue">IEEE ICIT</span>, 2025.<div class="actions"><a href="#">DOI</a><a href="#">Código</a><a href="#">BibTeX</a></div></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap" id="contato">
+    <div class="cols"><span>PPGIA</span><span>PUCPR</span><span>Grupo no CNPq</span><span>GitHub</span><span>marco.simoes@pucpr.br</span></div>
+  </footer>
+</body>
+</html>

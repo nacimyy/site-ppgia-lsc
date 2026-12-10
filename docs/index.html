@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentação técnica e guia visual — Laboratório de Sistemas Ciberfísicos</title>
+  <link rel="icon" href="../laboratory.png" type="image/png">
+  <link rel="stylesheet" href="../propostas-visuais/b-tecnico.css">
+  <style>
+    /* Estilos exclusivos da documentação */
+    .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+    .toc { position: sticky; top: 88px; margin-top: 48px; padding: 16px; background: #fff; border: 1px solid var(--line); font: 12px/1.5 var(--mono); }
+    .toc p { margin-bottom: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+    .toc a { display: block; padding: 5px 0; text-decoration: none; }
+    .toc a:hover { color: var(--wine); text-decoration: underline; }
+    .doc-body { min-width: 0; }
+    .doc-body .panel h3 { margin: 22px 0 10px; font-size: 16px; }
+    .doc-body .panel h3:first-child { margin-top: 0; }
+    .doc-body .panel ul.bullets { padding-left: 20px; list-style: disc; }
+    .doc-body .panel ul.bullets li { margin: 4px 0; }
+    .doc-body code { font: 13px var(--mono); padding: 1px 5px; background: var(--media-bg); border: 1px solid var(--hair); }
+    .doc-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-top: 0; background: #fff; font-size: 14px; }
+    .doc-table th, .doc-table td { padding: 10px 14px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+    .doc-table th { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .doc-table td.mono, .doc-table .mono { font: 13px var(--mono); }
+    .sw { display: inline-block; width: 44px; height: 44px; border: 1px solid var(--line); vertical-align: middle; }
+    .ok { font: 12px var(--mono); color: #1d6b3a; }
+    .screens { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--line); border-top: 0; }
+    .screens figure { margin: 0; }
+    .screens a { display: block; height: 420px; overflow: hidden; border: 1px solid var(--line); background: var(--media-bg); }
+    .screens img { display: block; width: 100%; height: auto; }
+    .screens figcaption { margin-top: 8px; font: 12px var(--mono); color: var(--muted); }
+    .screen-meta { padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-top: 0; font-size: 14px; }
+    .screen-meta p + p { margin-top: 6px; }
+    .demo { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; padding: 24px; background: #fff; border: 1px solid var(--line); border-top: 0; }
+    .demo figure { margin: 0; }
+    .demo figcaption { margin-top: 8px; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .demo .site-header { position: static; box-shadow: none; }
+    .demo .nav ul { justify-content: flex-start; }
+    .type-sample { margin: 0; }
+    .palettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--line); background: #fff; }
+    .pal { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pal h3 { font-size: 16px; }
+    .pal > p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .chipset { display: flex; flex-wrap: wrap; gap: 0; margin-top: 14px; border: 1px solid var(--line); }
+    .chipset span { flex: 1 1 70px; min-height: 56px; padding: 6px; font: 10px/1.3 var(--mono); display: flex; align-items: flex-end; }
+    .preview { margin-top: 14px; border: 1px solid var(--line); background: var(--p-paper); font-size: 13px; }
+    .preview .pv-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--p-dark); color: var(--p-ondark); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+    .preview .pv-bar b { color: #fff; }
+    .preview .pv-bar span.on { padding: 4px 8px; background: var(--p-wine); color: #fff; }
+    .preview .pv-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .preview .pv-card { padding: 12px; border-right: 1px solid var(--line); color: var(--p-ink, #1f1e23); }
+    .preview .pv-card + .pv-card { border-right: 0; background: var(--p-soft); }
+    .preview .pv-card small { display: block; font: 10px var(--mono); color: var(--p-wine); }
+    .preview .pv-card p { color: var(--p-muted); font-size: 12px; margin-top: 4px; }
+    .preview .pv-foot { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: var(--p-dark); }
+    .preview .pv-foot .b { padding: 6px 10px; background: var(--p-wine); color: #fff; font: 10px var(--mono); text-transform: uppercase; }
+    .preview .pv-foot .l { font: 10px var(--mono); color: var(--p-light); text-transform: uppercase; letter-spacing: .06em; }
+    .preview .pv-foot .n { margin-left: auto; font: 600 20px/1 var(--mono); color: #fff; }
+    .pal > p.contrast { margin-top: 10px; font: 11px/1.7 var(--mono); color: var(--muted); }
+    @media (max-width: 900px) {
+      .doc { grid-template-columns: minmax(0, 1fr); }
+      .toc { position: static; }
+      .palettes { grid-template-columns: minmax(0, 1fr); }
+      .screens { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .doc-table { display: block; overflow-x: auto; }
+      .doc-table thead { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+      .doc-table tr { display: table-row; padding: 0; }
+      .doc-table td, .doc-table th { display: table-cell; padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+      .doc-table tbody { display: table-row-group; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="id" href="../propostas-visuais/b-tecnico.html"><img src="../laboratory.png" alt="" width="44" height="44"><span><b>Laboratório de Sistemas Ciberfísicos</b><small>Documentação técnica · guia visual</small></span></a>
+      <nav class="nav" aria-label="Menu da documentação"><ul>
+        <li><a href="#telas">Telas</a></li><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#componentes">Componentes</a></li><li><a href="#assets">Assets</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap doc">
+    <nav class="toc" aria-label="Sumário">
+      <p>Sumário</p>
+      <a href="#visao-geral">0. Visão geral</a>
+      <a href="#telas">1. Mapa de telas</a>
+      <a href="#cores">2. Paleta de cores</a>
+      <a href="#tipografia">3. Tipografia</a>
+      <a href="#espacos">4. Espaçamentos e grid</a>
+      <a href="#componentes">5. Componentes</a>
+      <a href="#assets">6. Assets</a>
+      <a href="#paletas">7. Paletas alternativas</a>
+    </nav>
+    <div class="doc-body">
+      <div class="page-head">
+        <p class="tag">// documentação técnica · versão 0.1 · dezembro de 2026</p>
+        <h1>Guia visual do site</h1>
+        <p class="lead">Referência de telas, cores, tipografia, medidas, componentes e arquivos do site do Laboratório de Sistemas Ciberfísicos (PPGIA / PUCPR), na direção visual B, "técnico / engenharia".</p>
+      </div>
+
+      <!-- 0. Visão geral -->
+      <section id="visao-geral" aria-labelledby="h0">
+        <div class="shead"><h2 id="h0">0. Visão geral</h2></div>
+        <div class="panel">
+          <ul class="bullets">
+            <li><strong>Tecnologia:</strong> HTML, CSS e JavaScript puros, sem framework, sem build e sem dependências externas. Os dados vêm de arquivos JSON em <code>data/</code>, lidos com <code>fetch()</code>.</li>
+            <li><strong>Hospedagem:</strong> GitHub Pages, num subcaminho; por isso todos os caminhos são relativos (<code>./...</code>).</li>
+            <li><strong>Estado atual:</strong> os mockups desta página são <strong>estáticos</strong>, em <code>propostas-visuais/b-*.html</code>, com o CSS compartilhado <code>propostas-visuais/b-tecnico.css</code>. Depois da aprovação, esse CSS vira o <code>assets/css/site.css</code> do site, e o conteúdo passa a ser gerado a partir dos JSON.</li>
+            <li><strong>Marcador <span class="todo">TODO</span>:</strong> indica um dado que ainda falta coletar. No site, esse campo fica oculto ou aparece como "a definir".</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 1. Mapa de telas -->
+      <section id="telas" aria-labelledby="h1">
+        <div class="shead"><h2 id="h1">1. Mapa de telas</h2><span>6 telas + 1 seção</span></div>
+        <table class="doc-table">
+          <thead><tr><th scope="col">Tela</th><th scope="col">Arquivo final</th><th scope="col">Mockup</th><th scope="col">Conteúdo</th><th scope="col">Dados</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#t-inicio">Início</a></td><td class="mono">index.html</td><td><a class="mono" href="../propostas-visuais/b-tecnico.html">b-tecnico.html</a></td><td>Abertura, métricas, sobre, linhas de pesquisa, projetos em destaque, 5 publicações recentes, parceiros, contato</td><td class="mono">lab, people, projects, publications</td></tr>
+            <tr><td><a href="#t-pesquisadores">Pesquisadores</a></td><td class="mono">pesquisadores.html</td><td><a class="mono" href="../propostas-visuais/b-pesquisadores.html">b-pesquisadores.html</a></td><td>Grupos: coordenação, colaboradores, doutorandos, mestrandos, IC e egressos; o card abre bio e publicações</td><td class="mono">people, publications</td></tr>
+            <tr><td><a href="#t-projetos">Projetos</a></td><td class="mono">projetos.html</td><td><a class="mono" href="../propostas-visuais/b-projetos.html">b-projetos.html</a></td><td>Filtros por linha e status, cards de projeto e tabela "Trabalhos em andamento"</td><td class="mono">projects, people, lab</td></tr>
+            <tr><td><a href="#t-projeto">Projeto (detalhe)</a></td><td class="mono">projeto.html?id=&lt;id&gt;</td><td><a class="mono" href="../propostas-visuais/b-projeto.html">b-projeto.html</a></td><td>Descrição, metadados, parceiro, objetivo e frentes, equipe, resultados, publicações e datasets</td><td class="mono">projects, people, publications, datasets</td></tr>
+            <tr><td><a href="#t-publicacoes">Publicações</a></td><td class="mono">publicacoes.html</td><td><a class="mono" href="../propostas-visuais/b-publicacoes.html">b-publicacoes.html</a></td><td>Lista por ano, filtros por tipo, linha e autor; botões DOI, PDF, Código, Dataset e Copiar BibTeX</td><td class="mono">publications, people, projects</td></tr>
+            <tr><td><a href="#t-datasets">Datasets</a></td><td class="mono">datasets.html</td><td><a class="mono" href="../propostas-visuais/b-datasets.html">b-datasets.html</a></td><td>Cards com descrição, tipo de dado, tamanho, licença, link, artigo, como citar e responsáveis</td><td class="mono">datasets, people, publications</td></tr>
+            <tr><td>Contato</td><td class="mono">index.html#contato</td><td><a class="mono" href="../propostas-visuais/b-tecnico.html#contato">b-tecnico.html#contato</a></td><td>Seção da home, não é uma página separada: e-mails, telefone, endereço e como participar</td><td class="mono">lab</td></tr>
+          </tbody>
+        </table>
+        <p class="empty" style="text-align:left">Os mockups abaixo são capturas de tela de página inteira, em 1280px (desktop) e 390px (mobile). Clique para abrir a imagem em tamanho real.</p>
+
+        <div id="t-inicio" class="shead" style="margin-top:32px"><h2>Início</h2><span>index.html</span></div>
+        <div class="screens"><figure><a href="mockups/inicio-desktop.jpg"><img src="mockups/inicio-desktop.jpg" alt="Mockup desktop da página Início" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/inicio-mobile.jpg"><img src="mockups/inicio-mobile.jpg" alt="Mockup mobile da página Início" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+        <div class="screen-meta"><p><strong>Ordem das seções:</strong> abertura (título, texto e botões "Ver projetos" e "Ver publicações") → métricas do laboratório → sobre o grupo → linhas de pesquisa (cards clicáveis para <code>projetos.html?linha=</code>) → projetos em destaque (<code>featured: true</code>) → publicações recentes (5) → parceiros e financiadores → contato e como participar (<code>id="contato"</code>).</p></div>
+
+        <div id="t-pesquisadores" class="shead" style="margin-top:32px"><h2>Pesquisadores</h2><span>pesquisadores.html</span></div>
+        <div class="screens"><figure><a href="mockups/pesquisadores-desktop.jpg"><img src="mockups/pesquisadores-desktop.jpg" alt="Mockup desktop da página Pesquisadores" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/pesquisadores-mobile.jpg"><img src="mockups/pesquisadores-mobile.jpg" alt="Mockup mobile da página Pesquisadores" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+        <div class="screen-meta"><p><strong>Card:</strong> foto (ou iniciais), nome, nível e ano de ingresso, orientador, tema, projeto e ícones de links (só os preenchidos). Ao abrir (<code>&lt;details&gt;</code>), o card ocupa a linha inteira e mostra a bio e as publicações, vindas de <code>publications.json</code> via <code>lab_authors</code>.</p><p><strong>Observação:</strong> o grupo "Pesquisadores colaboradores" não estava na lista original e foi incluído porque o CNPq lista 4 pesquisadores além da coordenação.</p></div>
+
+        <div id="t-projetos" class="shead" style="margin-top:32px"><h2>Projetos</h2><span>projetos.html</span></div>
+        <div class="screens"><figure><a href="mockups/projetos-desktop.jpg"><img src="mockups/projetos-desktop.jpg" alt="Mockup desktop da página Projetos" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/projetos-mobile.jpg"><img src="mockups/projetos-mobile.jpg" alt="Mockup mobile da página Projetos" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+
+        <div id="t-projeto" class="shead" style="margin-top:32px"><h2>Projeto (detalhe)</h2><span>projeto.html?id=</span></div>
+        <div class="screens"><figure><a href="mockups/projeto-desktop.jpg"><img src="mockups/projeto-desktop.jpg" alt="Mockup desktop da página de detalhe de projeto" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/projeto-mobile.jpg"><img src="mockups/projeto-mobile.jpg" alt="Mockup mobile da página de detalhe de projeto" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+        <div class="screen-meta"><p><strong>Estados vazios:</strong> quando não há equipe, publicações ou datasets ligados ao projeto, a seção mostra uma mensagem em caixa tracejada, em vez de sumir.</p></div>
+
+        <div id="t-publicacoes" class="shead" style="margin-top:32px"><h2>Publicações</h2><span>publicacoes.html</span></div>
+        <div class="screens"><figure><a href="mockups/publicacoes-desktop.jpg"><img src="mockups/publicacoes-desktop.jpg" alt="Mockup desktop da página Publicações" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/publicacoes-mobile.jpg"><img src="mockups/publicacoes-mobile.jpg" alt="Mockup mobile da página Publicações" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+
+        <div id="t-datasets" class="shead" style="margin-top:32px"><h2>Datasets</h2><span>datasets.html</span></div>
+        <div class="screens"><figure><a href="mockups/datasets-desktop.jpg"><img src="mockups/datasets-desktop.jpg" alt="Mockup desktop da página Datasets" loading="lazy"></a><figcaption>Desktop · 1280px</figcaption></figure><figure><a href="mockups/datasets-mobile.jpg"><img src="mockups/datasets-mobile.jpg" alt="Mockup mobile da página Datasets" loading="lazy"></a><figcaption>Mobile · 390px</figcaption></figure></div>
+      </section>
+
+      <!-- 2. Paleta -->
+      <section id="cores" aria-labelledby="h2c">
+        <div class="shead"><h2 id="h2c">2. Paleta de cores</h2><span>variáveis CSS em :root</span></div>
+        <table class="doc-table">
+          <thead><tr><th scope="col">Cor</th><th scope="col">HEX</th><th scope="col">Variável</th><th scope="col">Papel</th><th scope="col">Onde é usada</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sw" style="background:#781d32"></span></td><td class="mono">#781d32</td><td class="mono">--wine</td><td><strong>Primária</strong></td><td>Botão principal, item ativo do menu, códigos (<code>LP-01</code>, <code>PRJ-01</code>), ano das publicações, etiqueta ativa, nomes de membros nas referências, contorno de foco, título e seta de cards em hover</td></tr>
+            <tr><td><span class="sw" style="background:#1f1e23"></span></td><td class="mono">#1f1e23</td><td class="mono">--graphite / --ink / --line</td><td><strong>Estrutura e texto</strong></td><td>Fundo do menu, das barras de título, das métricas e do rodapé; texto principal; bordas estruturais de 1px</td></tr>
+            <tr><td><span class="sw" style="background:#ffffff"></span></td><td class="mono">#ffffff</td><td class="mono">--paper</td><td><strong>Fundo</strong></td><td>Fundo da página e dos cards; texto sobre grafite e sobre vinho</td></tr>
+            <tr><td><span class="sw" style="background:#f4e8eb"></span></td><td class="mono">#f4e8eb</td><td class="mono">--wine-soft</td><td>Hover</td><td>Fundo de cards clicáveis e de botões de filtro em hover</td></tr>
+            <tr><td><span class="sw" style="background:#e3a3b4"></span></td><td class="mono">#e3a3b4</td><td class="mono">--wine-light</td><td>Rótulo sobre escuro</td><td>Subtítulo da marca no menu; título "// Métricas do laboratório"</td></tr>
+            <tr><td><span class="sw" style="background:#6a6670"></span></td><td class="mono">#6a6670</td><td class="mono">--muted</td><td>Texto secundário</td><td>Descrições, resumo da abertura, rótulos de tabela, tipo de publicação, setas em repouso</td></tr>
+            <tr><td><span class="sw" style="background:#d3cfd6"></span></td><td class="mono">#d3cfd6</td><td class="mono">--on-dark</td><td>Texto sobre escuro</td><td>Itens do menu em repouso</td></tr>
+            <tr><td><span class="sw" style="background:#b9b4bc"></span></td><td class="mono">#b9b4bc</td><td class="mono">--on-dark-muted</td><td>Texto secundário sobre escuro</td><td>Rótulos das métricas, textos à direita das barras de título, rodapé</td></tr>
+            <tr><td><span class="sw" style="background:#d9d6db"></span></td><td class="mono">#d9d6db</td><td class="mono">--hair</td><td>Borda fina</td><td>Divisórias entre linhas de tabela, publicações e campos; borda de estados vazios</td></tr>
+            <tr><td><span class="sw" style="background:#f4f3f5"></span></td><td class="mono">#f4f3f5</td><td class="mono">--media-bg</td><td>Fundo de mídia</td><td>Atrás das imagens de projeto, em blocos de citação e em <code>code</code></td></tr>
+            <tr><td><span class="sw" style="background:#45444a"></span></td><td class="mono">#ffffff26</td><td class="mono">--dark-line</td><td>Borda sobre escuro</td><td>Divisórias do menu e da grade de métricas (branco com 15% de opacidade)</td></tr>
+            <tr><td><span class="sw" style="background:#1f1e2310"></span></td><td class="mono">#1f1e2310</td><td class="mono">--grid-line</td><td>Grade de fundo</td><td>Linhas do quadriculado da página (grafite com 6% de opacidade)</td></tr>
+            <tr><td><span class="sw" style="background:#323136"></span></td><td class="mono">#ffffff14</td><td class="mono">—</td><td>Hover no menu</td><td>Fundo do item do menu em hover (branco com 8% sobre grafite)</td></tr>
+            <tr><td><span class="sw" style="background:#fff4cc"></span></td><td class="mono">#fff4cc / #b38600 / #7a5b00</td><td class="mono">—</td><td>Marcador TODO</td><td>Só nos mockups: fundo, borda tracejada e texto do marcador de dado faltante</td></tr>
+          </tbody>
+        </table>
+        <div class="panel">
+          <h3>Regras de uso</h3>
+          <ul class="bullets">
+            <li><strong>Vinho é acento</strong>: marca o que é ativo, clicável ou importante. Não é usado como fundo de áreas grandes.</li>
+            <li><strong>Grafite é estrutura</strong>: barras, bordas e blocos de dados (métricas). É o que dá o caráter técnico.</li>
+            <li><strong>Branco é superfície</strong>: todo conteúdo de leitura fica sobre branco.</li>
+            <li>Os estados de hover nunca dependem só da cor: cards também ganham seta em movimento; links ganham sublinhado.</li>
+          </ul>
+          <h3>Contraste (WCAG 2.1)</h3>
+          <table class="doc-table" style="border-top:1px solid var(--line)">
+            <thead><tr><th scope="col">Combinação</th><th scope="col">Razão</th><th scope="col">Nível</th></tr></thead>
+            <tbody>
+              <tr><td>Grafite sobre branco (texto)</td><td class="mono">16,56:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Vinho sobre branco / branco sobre vinho (botão)</td><td class="mono">10,39:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Cinza do menu sobre grafite</td><td class="mono">10,78:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Vinho sobre hover rosado</td><td class="mono">8,71:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Cinza secundário sobre grafite (rótulos)</td><td class="mono">8,14:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Rosa claro sobre grafite</td><td class="mono">8,01:1</td><td class="ok">AAA</td></tr>
+              <tr><td>Texto secundário sobre branco</td><td class="mono">5,60:1</td><td class="ok">AA</td></tr>
+              <tr><td>Texto secundário sobre hover rosado</td><td class="mono">4,69:1</td><td class="ok">AA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Tipografia -->
+      <section id="tipografia" aria-labelledby="h3t">
+        <div class="shead"><h2 id="h3t">3. Tipografia</h2><span>fontes do sistema · sem download</span></div>
+        <div class="panel">
+          <h3>Famílias</h3>
+          <table class="doc-table" style="border-top:1px solid var(--line)">
+            <thead><tr><th scope="col">Uso</th><th scope="col">Variável</th><th scope="col">Pilha de fontes</th><th scope="col">Exemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Títulos e corpo de texto</td><td class="mono">--sans</td><td class="mono">-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif</td><td style="font-family:var(--sans);font-size:18px">Sistemas ciberfísicos — Aa 123</td></tr>
+              <tr><td>Rótulos, menu, botões, códigos e números</td><td class="mono">--mono</td><td class="mono">ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace</td><td style="font-family:var(--mono);font-size:16px">LP-01 · 2026 · Aa 123</td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="margin-top:12px">Na prática: San Francisco no macOS/iOS, Segoe UI no Windows e Roboto no Android; a monoespaçada vira SF Mono, Consolas ou Menlo. Se quiser uma fonte própria (por exemplo IBM Plex Sans + Plex Mono), os arquivos .woff2 entram no repositório, sem serviço externo.</p>
+          <h3>Escala</h3>
+          <table class="doc-table" style="border-top:1px solid var(--line)">
+            <thead><tr><th scope="col">Elemento</th><th scope="col">Família</th><th scope="col">Tamanho</th><th scope="col">Peso</th><th scope="col">Entrelinha</th><th scope="col">Espaçamento entre letras / caixa</th></tr></thead>
+            <tbody>
+              <tr><td>Título da abertura (h1 da home)</td><td class="mono">sans</td><td class="mono">clamp(32px, 4,4vw, 54px)</td><td class="mono">700</td><td class="mono">1,05</td><td class="mono">-0,035em</td></tr>
+              <tr><td>Título de página (h1 interno)</td><td class="mono">sans</td><td class="mono">clamp(30px, 3,6vw, 44px)</td><td class="mono">700</td><td class="mono">1,1</td><td class="mono">-0,03em</td></tr>
+              <tr><td>Título da barra de seção (h2)</td><td class="mono">sans</td><td class="mono">18px</td><td class="mono">600</td><td class="mono">1,6</td><td class="mono">normal</td></tr>
+              <tr><td>Título de resultado (projeto)</td><td class="mono">sans</td><td class="mono">20px</td><td class="mono">700</td><td class="mono">1,3</td><td class="mono">normal</td></tr>
+              <tr><td>Título de card (h3)</td><td class="mono">sans</td><td class="mono">16px</td><td class="mono">700</td><td class="mono">1,35</td><td class="mono">normal</td></tr>
+              <tr><td>Corpo e resumo (lead)</td><td class="mono">sans</td><td class="mono">16px</td><td class="mono">400</td><td class="mono">1,6</td><td class="mono">normal</td></tr>
+              <tr><td>Referência de publicação</td><td class="mono">sans</td><td class="mono">15px</td><td class="mono">400 (membros: 700)</td><td class="mono">1,6</td><td class="mono">normal</td></tr>
+              <tr><td>Texto de card, tabela, metadados</td><td class="mono">sans</td><td class="mono">14px</td><td class="mono">400</td><td class="mono">1,6</td><td class="mono">normal</td></tr>
+              <tr><td>Número das métricas</td><td class="mono">mono</td><td class="mono">44px (mobile 34px)</td><td class="mono">600</td><td class="mono">1</td><td class="mono">normal</td></tr>
+              <tr><td>Ano na lista de publicações</td><td class="mono">mono</td><td class="mono">28px (mobile 22px)</td><td class="mono">600</td><td class="mono">1</td><td class="mono">normal</td></tr>
+              <tr><td>Nome na marca</td><td class="mono">mono</td><td class="mono">15px</td><td class="mono">600</td><td class="mono">1,3</td><td class="mono">normal</td></tr>
+              <tr><td>Menu e botões</td><td class="mono">mono</td><td class="mono">13px (botão pequeno 12px)</td><td class="mono">400</td><td class="mono">—</td><td class="mono">0,06em · MAIÚSCULAS</td></tr>
+              <tr><td>Rótulo "// ..." e códigos (LP-01)</td><td class="mono">mono</td><td class="mono">12px</td><td class="mono">400</td><td class="mono">1,6</td><td class="mono">0,08em · MAIÚSCULAS</td></tr>
+              <tr><td>Etiquetas, rótulos de campo, cabeçalho de tabela</td><td class="mono">mono</td><td class="mono">11px</td><td class="mono">400</td><td class="mono">1,6</td><td class="mono">0,05–0,08em · MAIÚSCULAS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Espaçamentos -->
+      <section id="espacos" aria-labelledby="h4e">
+        <div class="shead"><h2 id="h4e">4. Espaçamentos e grid</h2></div>
+        <div class="panel two-col">
+          <div>
+            <h3>Medidas</h3>
+            <table class="doc-table" style="border-top:1px solid var(--line)">
+              <tbody>
+                <tr><th scope="row">Largura máxima do conteúdo</th><td class="mono">1200px (<code>--content</code>)</td></tr>
+                <tr><th scope="row">Margem lateral mínima</th><td class="mono">16px de cada lado (<code>calc(100% - 32px)</code>)</td></tr>
+                <tr><th scope="row">Grade de fundo</th><td class="mono">células de 16px, linhas de 1px (<code>--grid-size</code>)</td></tr>
+                <tr><th scope="row">Altura do menu</th><td class="mono">≈ 64px no desktop; links internos param 72px abaixo do topo</td></tr>
+                <tr><th scope="row">Espaço entre seções</th><td class="mono">48px; rodapé a 64px</td></tr>
+                <tr><th scope="row">Abertura (home)</th><td class="mono">64 / 48 / 56px (cima / lados / baixo)</td></tr>
+                <tr><th scope="row">Cabeçalho de página</th><td class="mono">48 / 48 / 40px</td></tr>
+                <tr><th scope="row">Painel de texto</th><td class="mono">28 / 32px</td></tr>
+                <tr><th scope="row">Card</th><td class="mono">20px</td></tr>
+                <tr><th scope="row">Bordas</th><td class="mono">1px sólidas; sem cantos arredondados</td></tr>
+                <tr><th scope="row">Área mínima de toque</th><td class="mono">44px (links do mobile), 36px (filtros), 46–48px (botões e menu)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Breakpoints</h3>
+            <table class="doc-table" style="border-top:1px solid var(--line)">
+              <thead><tr><th scope="col">Largura</th><th scope="col">O que muda</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">&gt; 900px</td><td>Layout completo: marca e menu na mesma linha; métricas e linhas em 4 colunas; projetos em 2</td></tr>
+                <tr><td class="mono">≤ 900px</td><td>Menu vai para baixo da marca; métricas e linhas em 2 colunas; painéis de duas colunas viram uma; detalhe de projeto empilha imagem e texto</td></tr>
+                <tr><td class="mono">≤ 560px</td><td>Tudo em 1 coluna (exceto métricas: 2); paddings menores; tabelas viram blocos empilhados; seletores de filtro ocupam a largura toda</td></tr>
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:12px">Pendente de decisão: no mobile, o menu fixo ocupa ≈ 175px (2 linhas de itens). A alternativa é um botão "Menu" que abre a lista (barra com ≈ 70px).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Componentes -->
+      <section id="componentes" aria-labelledby="h5c">
+        <div class="shead"><h2 id="h5c">5. Componentes</h2><span>exemplos vivos · passe o mouse</span></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Botões</h2><span>.btn · .btn-wine · .btn-sm</span></div>
+        <div class="demo">
+          <figure><a class="btn btn-wine" href="#componentes">Ver projetos →</a><figcaption>Primário · normal</figcaption></figure>
+          <figure><a class="btn btn-wine is-hover" href="#componentes">Ver projetos →</a><figcaption>Primário · hover</figcaption></figure>
+          <figure><a class="btn" href="#componentes">Ver publicações →</a><figcaption>Secundário · normal</figcaption></figure>
+          <figure><a class="btn is-hover" href="#componentes">Ver publicações →</a><figcaption>Secundário · hover</figcaption></figure>
+          <figure><div class="btn-group"><a class="btn btn-sm btn-wine" href="#componentes">DOI</a><a class="btn btn-sm" href="#componentes">Código</a></div><figcaption>Pequeno (publicações)</figcaption></figure>
+        </div>
+        <div class="screen-meta"><p>Altura de 46px (pequeno: 36px), fonte mono 13px em maiúsculas, borda de 1px e sem cantos arredondados. Hover: fundo grafite e texto branco nos dois tipos. Foco pelo teclado: contorno vinho de 2px. Lado a lado, os botões se encostam (a borda do meio não duplica).</p></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Menu</h2><span>.site-header · .nav</span></div>
+        <div class="demo" style="display:block">
+          <div class="site-header"><div class="bar"><a class="id" href="#componentes"><img src="../laboratory.png" alt="" width="44" height="44"><span><b>Laboratório de Sistemas Ciberfísicos</b><small>PPGIA / PUCPR · CPS-LAB</small></span></a><nav class="nav" aria-label="Exemplo de menu"><ul><li><a href="#componentes" aria-current="page">Ativo</a></li><li><a class="is-hover" href="#componentes">Hover</a></li><li><a href="#componentes">Normal</a></li></ul></nav></div></div>
+        </div>
+        <div class="screen-meta"><p>Fixo no topo (<code>position: sticky; top: 0; z-index: 100</code>), com sombra leve. Itens: normal com texto <code>#d3cfd6</code>; hover com fundo branco a 8%; ativo (<code>aria-current="page"</code>) com fundo vinho e texto branco. Marca: logo de 44px, nome em branco e subtítulo em rosa claro.</p></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Cards</h2><span>.cell · a.cell · .proj</span></div>
+        <div class="demo">
+          <figure style="width:240px"><div class="grid" style="grid-template-columns:1fr"><a class="cell" href="#componentes"><p class="code">LP-02</p><h3>Internet das Coisas (IoT)</h3><p>Card clicável · normal</p></a></div><figcaption>Clicável · normal</figcaption></figure>
+          <figure style="width:240px"><div class="grid" style="grid-template-columns:1fr"><a class="cell is-hover" href="#componentes"><p class="code">LP-02</p><h3>Internet das Coisas (IoT)</h3><p>Card clicável · hover</p></a></div><figcaption>Clicável · hover/foco</figcaption></figure>
+          <figure style="width:240px"><div class="grid" style="grid-template-columns:1fr"><div class="cell"><p class="code">DS-01</p><h3>Card informativo</h3><p>Sem seta e sem hover.</p></div></div><figcaption>Estático</figcaption></figure>
+        </div>
+        <div class="screen-meta"><p>Ficam numa grade com bordas de 1px compartilhadas. <strong>Só o que é clicável tem hover</strong>: o card inteiro é o link, com cursor de mão, seta "→" no canto (em cima nas linhas, embaixo nos projetos), fundo <code>#f4e8eb</code>, título vinho e a seta deslizando 4px. Com "reduzir movimento" ativado no sistema, não há animação.</p></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Métricas</h2><span>.metrics · .stats</span></div>
+        <div class="demo" style="display:block;padding:0">
+          <div class="metrics" style="border:0"><h2>// Métricas do laboratório</h2><dl class="stats"><div><dt>Pesquisadores</dt><dd>06</dd></div><div><dt>Estudantes</dt><dd>11</dd></div><div><dt>Projetos</dt><dd>02</dd></div><div><dt>Publicações</dt><dd>02</dd></div></dl></div>
+        </div>
+        <div class="screen-meta"><p>Bloco grafite logo abaixo da abertura. 4 colunas no desktop e 2 a partir de 900px. Número em mono 44px/600 com dois dígitos; rótulo em mono 11px maiúsculo. Não tem hover (é informativo). No site, os valores são contados dos JSON.</p></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Etiquetas, filtros e marcadores</h2><span>.chip · .filter · .todo · .empty</span></div>
+        <div class="demo">
+          <figure><div class="chips"><span class="chip on">em andamento</span><span class="chip">LP-01</span></div><figcaption>Etiqueta ativa / normal</figcaption></figure>
+          <figure><div class="filter"><button type="button" aria-pressed="true">Todos</button><button type="button" aria-pressed="false">Conferência</button></div><figcaption>Filtro selecionado / normal</figcaption></figure>
+          <figure><span class="todo">TODO</span><figcaption>Dado faltante (mockup)</figcaption></figure>
+          <figure style="flex:1 1 260px"><p class="empty" style="border-top:1px dashed var(--hair)">Nenhum dataset publicado.</p><figcaption>Estado vazio</figcaption></figure>
+        </div>
+        <div class="screen-meta"><p>Filtros usam <code>aria-pressed</code> para indicar a seleção (fundo vinho). Hover nos filtros: fundo rosado. As etiquetas não são clicáveis.</p></div>
+
+        <div class="shead" style="margin-top:24px;background:#3a393e"><h2>Cabeçalho de seção</h2><span>.shead</span></div>
+        <div class="demo" style="display:block"><div class="shead"><h2>Projetos em destaque</h2><span><a href="#componentes">todos os projetos →</a></span></div></div>
+        <div class="screen-meta"><p>Barra grafite com o título (sans 18px/600) à esquerda e, opcionalmente, uma informação ou link em mono 12px à direita. O conteúdo da seção encosta logo abaixo, sem espaço.</p></div>
+      </section>
+
+      <!-- 6. Assets -->
+      <section id="assets" aria-labelledby="h6a">
+        <div class="shead"><h2 id="h6a">6. Assets</h2><span>arquivos originais no repositório</span></div>
+        <table class="doc-table">
+          <thead><tr><th scope="col">Prévia</th><th scope="col">Arquivo (original)</th><th scope="col">Formato</th><th scope="col">Dimensões</th><th scope="col">Peso</th><th scope="col">Uso e observações</th></tr></thead>
+          <tbody>
+            <tr><td><img src="../laboratory.png" alt="Logo do laboratório" width="56" height="56"></td><td><a class="mono" href="../laboratory.png" download>laboratory.png</a></td><td class="mono">PNG (transparência)</td><td class="mono">292 × 292</td><td class="mono">147 KB</td><td>Logo do laboratório: menu (44px) e favicon. <span class="todo">TODO</span> conseguir uma versão vetorial (SVG) ou em alta resolução para usos maiores.</td></tr>
+            <tr><td><img src="../university.png" alt="Logo da PUCPR" width="40" height="58"></td><td><a class="mono" href="../university.png" download>university.png</a></td><td class="mono">PNG (transparência)</td><td class="mono">1810 × 2620</td><td class="mono">311 KB</td><td>Logo da PUCPR (Grupo Marista). Não é usada hoje; candidata ao rodapé ou à seção de parceiros. O vinho dela (#8a0538, medido na imagem) é mais vivo que o vinho do lab (#781d32).</td></tr>
+            <tr><td><img src="../partner-logos/teleop.svg" alt="Logo da Teleop" width="90" height="19" style="filter:brightness(.3)"></td><td><a class="mono" href="../partner-logos/teleop.svg" download>partner-logos/teleop.svg</a></td><td class="mono">SVG com PNG embutido</td><td class="mono">179 × 37</td><td class="mono">192 KB</td><td>Logo da empresa parceira. É um PNG dentro de um SVG, então não escala como vetor e pesa mais do que deveria. <span class="todo">TODO</span> pedir o SVG vetorial à Teleop.</td></tr>
+            <tr><td><img src="../project-assets/mobile-phone-mining/system_architecture.png" alt="Diagrama da arquitetura do sistema" width="90"></td><td><a class="mono" href="../project-assets/mobile-phone-mining/system_architecture.png" download>project-assets/mobile-phone-mining/system_architecture.png</a></td><td class="mono">PNG</td><td class="mono">1908 × 693</td><td class="mono">1,28 MB</td><td>Imagem do projeto de mineração e do resultado "Mobile Phone Detection". Pesada: vale gerar uma versão WebP/JPEG otimizada para o site.</td></tr>
+            <tr><td><img src="../project-assets/gustavo/predicao-direcao.jpeg" alt="Visualização LiDAR com vetores de direção" width="50"></td><td><a class="mono" href="../project-assets/gustavo/predicao-direcao.jpeg" download>project-assets/gustavo/predicao-direcao.jpeg</a></td><td class="mono">JPEG</td><td class="mono">754 × 840</td><td class="mono">50 KB</td><td>Imagem do projeto de CPS e do resultado "Perception System for Autonomous Vehicles".</td></tr>
+          </tbody>
+        </table>
+        <div class="panel">
+          <h3>Ícones</h3>
+          <p>O site não usa arquivos de ícone nem biblioteca de ícones: os indicadores são caracteres de texto, na fonte monoespaçada. Isso evita dependências e mantém tudo nítido em qualquer tela.</p>
+          <table class="doc-table" style="border-top:1px solid var(--line);margin-top:12px">
+            <thead><tr><th scope="col">Caractere</th><th scope="col">Unicode</th><th scope="col">Uso</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="font-size:18px">→</td><td class="mono">U+2192</td><td>Cards clicáveis, botões e links "ver todos"</td></tr>
+              <tr><td class="mono" style="font-size:18px">↗</td><td class="mono">U+2197</td><td>Link externo (site do parceiro)</td></tr>
+              <tr><td class="mono" style="font-size:18px">▸</td><td class="mono">U+25B8</td><td>Marcador de lista (frentes de pesquisa, publicações da pessoa)</td></tr>
+              <tr><td class="mono" style="font-size:18px">▼ ▲</td><td class="mono">U+25BC / U+25B2</td><td>Abrir e fechar card de pesquisador</td></tr>
+              <tr><td class="mono" style="font-size:18px">//</td><td class="mono">—</td><td>Prefixo de rótulo técnico ("// Métricas do laboratório")</td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="margin-top:12px">Os ícones de perfil (Lattes, ORCID, Scholar, GitHub, LinkedIn) aparecem como botões de texto ("Lattes"). Se quiser os logotipos dessas plataformas, dá para incluir SVGs no repositório.</p>
+        </div>
+      </section>
+
+      <!-- 7. Paletas alternativas -->
+      <section id="paletas" aria-labelledby="h7p">
+        <div class="shead"><h2 id="h7p">7. Paletas alternativas</h2><span>o vinho #781d32 é mantido em todas</span></div>
+        <div class="palettes">
+          <article class="pal" style="--p-wine:#781d32;--p-dark:#1f1e23;--p-paper:#ffffff;--p-soft:#f4e8eb;--p-muted:#6a6670;--p-light:#e3a3b4;--p-ondark:#d3cfd6">
+            <h3>A · Atual: vinho e grafite</h3><p>Neutra e técnica; o grafite tem um leve tom arroxeado, que conversa com o vinho.</p>
+            <div class="chipset"><span style="background:#781d32;color:#fff">#781d32 primária</span><span style="background:#1f1e23;color:#fff">#1f1e23 estrutura</span><span style="background:#ffffff">#ffffff fundo</span><span style="background:#f4e8eb">#f4e8eb hover</span><span style="background:#6a6670;color:#fff">#6a6670 secundário</span><span style="background:#e3a3b4">#e3a3b4 rótulo</span></div>
+            <div class="preview"><div class="pv-bar"><b>CPS-LAB</b><span class="on">Projetos</span></div><div class="pv-body"><div class="pv-card"><small>LP-01</small><strong>Card normal</strong><p>Texto secundário</p></div><div class="pv-card"><small>LP-02</small><strong>Card em hover</strong><p>Texto secundário</p></div></div><div class="pv-foot"><span class="b">Ver projetos</span><span class="l">// métricas</span><span class="n">06</span></div></div>
+            <p class="contrast">Contraste: texto 16,6 · vinho 10,4 · secundário 5,6 · secundário no hover 4,7 · rótulo no escuro 8,0</p>
+          </article>
+          <article class="pal" style="--p-wine:#781d32;--p-dark:#2a2522;--p-paper:#fbf8f3;--p-soft:#f3e6df;--p-muted:#6b6158;--p-light:#e2b77a;--p-ondark:#ddd4cb;--p-ink:#2a2522">
+            <h3>B · Papel e carvão (quente)</h3><p>Fundo levemente creme, carvão amarronzado e rótulos em ouro velho. Fica mais acadêmica e acolhedora, sem perder o vinho.</p>
+            <div class="chipset"><span style="background:#781d32;color:#fff">#781d32 primária</span><span style="background:#2a2522;color:#fff">#2a2522 estrutura</span><span style="background:#fbf8f3">#fbf8f3 fundo</span><span style="background:#f3e6df">#f3e6df hover</span><span style="background:#6b6158;color:#fff">#6b6158 secundário</span><span style="background:#e2b77a">#e2b77a rótulo</span></div>
+            <div class="preview"><div class="pv-bar"><b>CPS-LAB</b><span class="on">Projetos</span></div><div class="pv-body"><div class="pv-card"><small>LP-01</small><strong>Card normal</strong><p>Texto secundário</p></div><div class="pv-card"><small>LP-02</small><strong>Card em hover</strong><p>Texto secundário</p></div></div><div class="pv-foot"><span class="b">Ver projetos</span><span class="l">// métricas</span><span class="n">06</span></div></div>
+            <p class="contrast">Contraste: texto 14,3 · vinho 9,8 · secundário 5,7 · secundário no hover 5,0 · rótulo no escuro 8,1</p>
+          </article>
+          <article class="pal" style="--p-wine:#781d32;--p-dark:#1b222c;--p-paper:#ffffff;--p-soft:#f4e9ec;--p-muted:#5b6673;--p-light:#8fcfd8;--p-ondark:#cfd6de;--p-ink:#1b222c">
+            <h3>C · Aço frio (técnico)</h3><p>Grafite azulado e rótulos em ciano claro, um complemento do vinho. Reforça o lado de engenharia e eletrônica; o vinho fica ainda mais destacado.</p>
+            <div class="chipset"><span style="background:#781d32;color:#fff">#781d32 primária</span><span style="background:#1b222c;color:#fff">#1b222c estrutura</span><span style="background:#ffffff">#ffffff fundo</span><span style="background:#f4e9ec">#f4e9ec hover</span><span style="background:#5b6673;color:#fff">#5b6673 secundário</span><span style="background:#8fcfd8">#8fcfd8 rótulo</span></div>
+            <div class="preview"><div class="pv-bar"><b>CPS-LAB</b><span class="on">Projetos</span></div><div class="pv-body"><div class="pv-card"><small>LP-01</small><strong>Card normal</strong><p>Texto secundário</p></div><div class="pv-card"><small>LP-02</small><strong>Card em hover</strong><p>Texto secundário</p></div></div><div class="pv-foot"><span class="b">Ver projetos</span><span class="l">// métricas</span><span class="n">06</span></div></div>
+            <p class="contrast">Contraste: texto 16,0 · vinho 10,4 · secundário 5,8 · secundário no hover 4,9 · rótulo no escuro 9,2</p>
+          </article>
+          <article class="pal" style="--p-wine:#781d32;--p-dark:#3a0e19;--p-paper:#fdf8f9;--p-soft:#f5e4e8;--p-muted:#6e5a60;--p-light:#f0b3c2;--p-ondark:#ecd7dc;--p-ink:#2a1a1f">
+            <h3>D · Vinho tonal (monocromática)</h3><p>O grafite é trocado por um vinho bem escuro, e os neutros puxam para o rosado. É a mais "de marca", mas tem menos contraste visual entre estrutura e acento.</p>
+            <div class="chipset"><span style="background:#781d32;color:#fff">#781d32 primária</span><span style="background:#3a0e19;color:#fff">#3a0e19 estrutura</span><span style="background:#fdf8f9">#fdf8f9 fundo</span><span style="background:#f5e4e8">#f5e4e8 hover</span><span style="background:#6e5a60;color:#fff">#6e5a60 secundário</span><span style="background:#f0b3c2">#f0b3c2 rótulo</span></div>
+            <div class="preview"><div class="pv-bar"><b>CPS-LAB</b><span class="on">Projetos</span></div><div class="pv-body"><div class="pv-card"><small>LP-01</small><strong>Card normal</strong><p>Texto secundário</p></div><div class="pv-card"><small>LP-02</small><strong>Card em hover</strong><p>Texto secundário</p></div></div><div class="pv-foot"><span class="b">Ver projetos</span><span class="l">// métricas</span><span class="n">06</span></div></div>
+            <p class="contrast">Contraste: texto 15,9 · vinho 9,9 · secundário 6,1 · secundário no hover 5,2 · rótulo no escuro 9,5</p>
+          </article>
+        </div>
+        <p class="empty" style="text-align:left">Todas passam no nível AA (mínimo 4,5:1) em todas as combinações de texto. Para trocar de paleta, basta mudar as variáveis em <code>:root</code> do CSS; nenhum HTML precisa mudar.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Documentação técnica · proposta B</span><a href="../propostas-visuais/b-tecnico.html">Ver mockups</a><a href="https://github.com/PPGIA-Sistemas-Ciberfisicos">GitHub</a></div></footer>
+</body>
+</html>

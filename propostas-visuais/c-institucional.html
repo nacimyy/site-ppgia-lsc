@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposta C: Institucional moderno — Laboratório de Sistemas Ciberfísicos</title>
+  <link rel="icon" href="../laboratory.png" type="image/png">
+  <style>
+    :root { --wine: #781d32; --wine-dark: #5a1526; --graphite: #232228; --ink: #232228; --muted: #67636b; --paper: #f6f5f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #e3a3b4; outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+    header { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 16px; line-height: 1.25; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 2px; }
+    .brand small { display: block; font-weight: 400; opacity: .8; font-size: 13px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    nav a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+    nav a:hover { background: #ffffff22; }
+    nav a[aria-current] { background: #fff; color: var(--wine); }
+    .hero { position: relative; min-height: min(92vh, 820px); display: flex; align-items: flex-end; color: #fff; background: var(--graphite); overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, #232228f2 20%, #781d32b3 60%, #23222833); }
+    .hero .wrap { position: relative; z-index: 1; padding-block: 160px 96px; }
+    .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #ffffff1f; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .hero h1 { margin-top: 22px; max-width: 16ch; font-size: clamp(40px, 7vw, 84px); line-height: 1; letter-spacing: -.045em; font-weight: 800; }
+    .hero p.lead { margin-top: 26px; max-width: 56ch; font-size: clamp(17px, 1.6vw, 21px); color: #f0e6ea; }
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-wine { background: var(--wine); color: #fff; box-shadow: 0 10px 30px #781d3266; }
+    .btn-light { background: #fff; color: var(--ink); }
+    .stats { background: var(--wine); color: #fff; }
+    .stats dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; }
+    .stats div { padding: 36px 24px; border-left: 1px solid #ffffff2e; }
+    .stats div:first-child { border-left: 0; padding-left: 0; }
+    .stats dd { margin: 0; font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .stats dt { margin-top: 8px; color: #f3d5dd; font-size: 15px; }
+    .stats div { display: flex; flex-direction: column-reverse; }
+    section { padding-block: 96px; }
+    section.alt { background: var(--paper); }
+    .sh { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; }
+    .sh h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.035em; font-weight: 800; max-width: 18ch; }
+    .sh a { color: var(--wine); font-weight: 600; white-space: nowrap; }
+    .lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .line { padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px #0000000d, 0 8px 28px #0000000f; }
+    .num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #781d3214; color: var(--wine); font-weight: 800; }
+    .line h3 { margin-top: 22px; font-size: 19px; line-height: 1.3; letter-spacing: -.015em; }
+    .line p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .card { border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px #0000000d, 0 16px 40px #00000014; transition: transform .2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--paper); }
+    .card .body { padding: 28px 30px 32px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #781d3214; color: var(--wine); font-size: 13px; font-weight: 600; }
+    .card h3 { margin-top: 16px; font-size: 24px; line-height: 1.25; letter-spacing: -.025em; }
+    .card p { margin-top: 10px; color: var(--muted); }
+    .pubs { display: grid; gap: 16px; }
+    .pub { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 24px 28px; border-radius: 18px; background: #fff; }
+    .pub .y { font-size: 28px; font-weight: 800; color: var(--wine); letter-spacing: -.03em; }
+    .pub h3 { font-size: 18px; line-height: 1.35; }
+    .pub p { margin-top: 4px; color: var(--muted); font-size: 15px; }
+    .pub .act { display: flex; gap: 8px; }
+    .pub .act a { padding: 8px 14px; border-radius: 999px; border: 1px solid #d9d4db; font-size: 14px; font-weight: 600; }
+    .pub .act a:hover { border-color: var(--wine); color: var(--wine); }
+    footer { background: var(--graphite); color: #cfcad2; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding-block: 48px; font-size: 15px; }
+    footer strong { color: #fff; }
+    @media (max-width: 960px) {
+      header { position: static; background: var(--graphite); } .top { flex-direction: column; align-items: flex-start; }
+      .lines { grid-template-columns: repeat(2, 1fr); } .stats dl { grid-template-columns: repeat(2, 1fr); }
+      .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
+      .pub { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 640px) { .lines, .projects { grid-template-columns: 1fr; } section { padding-block: 64px; } .sh { flex-direction: column; align-items: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#"><img src="../laboratory.png" alt=""><span>Laboratório de Sistemas Ciberfísicos<small>PPGIA · PUCPR</small></span></a>
+      <nav aria-label="Menu principal"><ul>
+        <li><a href="#" aria-current="page">Início</a></li><li><a href="#">Pesquisadores</a></li><li><a href="#">Projetos</a></li><li><a href="#">Publicações</a></li><li><a href="#">Datasets</a></li><li><a href="#contato">Contato</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <img src="../project-assets/gustavo/predicao-direcao.jpeg" alt="">
+      <div class="wrap">
+        <span class="eyebrow">PPGIA · PUCPR · desde 2005</span>
+        <h1>Computação que sente e age no mundo físico.</h1>
+        <p class="lead">Estudamos e propomos sistemas ciberfísicos que unem computação, sensores e atuadores, com aplicações na indústria, na agricultura e em cidades inteligentes.</p>
+        <div class="btns"><a class="btn btn-wine" href="#">Ver projetos</a><a class="btn btn-light" href="#">Ver publicações</a></div>
+      </div>
+    </div>
+    <div class="stats"><dl class="wrap">
+      <div><dt>pesquisadores</dt><dd>6</dd></div><div><dt>estudantes</dt><dd>11</dd></div><div><dt>projetos</dt><dd>2</dd></div><div><dt>publicações</dt><dd>2</dd></div>
+    </dl></div>
+    <section class="alt" aria-labelledby="l"><div class="wrap">
+      <div class="sh"><h2 id="l">Linhas de pesquisa</h2></div>
+      <div class="lines">
+        <div class="line"><span class="num">01</span><h3>Inteligência Artificial, Robótica e Visão Computacional</h3><p>Percepção por imagem e nuvem de pontos, navegação e aprendizagem de máquina.</p></div>
+        <div class="line"><span class="num">02</span><h3>Internet das Coisas (IoT)</h3><p>Sensores inteligentes e dispositivos conectados.</p></div>
+        <div class="line"><span class="num">03</span><h3>Comunicações Sem Fio e Redes Móveis 5G/6G</h3><p>Conectividade móvel para sistemas em tempo real.</p></div>
+        <div class="line"><span class="num">04</span><h3>Software Embarcado e Ferramentas de Simulação</h3><p>Desenvolvimento e validação de sistemas embarcados.</p></div>
+      </div>
+    </div></section>
+    <section aria-labelledby="p"><div class="wrap">
+      <div class="sh"><h2 id="p">Projetos em destaque</h2><a href="#">Todos os projetos →</a></div>
+      <div class="projects">
+        <article class="card"><img src="../project-assets/mobile-phone-mining/system_architecture.png" alt="Arquitetura do sistema de monitoramento do operador"><div class="body"><span class="pill">Em andamento · Teleop</span><h3>Percepção e segurança na teleoperação de equipamentos de mineração</h3><p>Visão computacional e robótica para operações remotas mais seguras.</p></div></article>
+        <article class="card"><img src="../project-assets/gustavo/predicao-direcao.jpeg" alt="Objetos detectados por LiDAR com vetores de direção previstos"><div class="body"><span class="pill">Robótica móvel</span><h3>Sistemas ciberfísicos para agricultura, indústria e cidades inteligentes</h3><p>Sensoriamento e robótica móvel para interagir com o mundo real.</p></div></article>
+      </div>
+    </div></section>
+    <section class="alt" aria-labelledby="pub"><div class="wrap">
+      <div class="sh"><h2 id="pub">Publicações recentes</h2><a href="#">Todas as publicações →</a></div>
+      <div class="pubs">
+        <article class="pub"><span class="y">2026</span><div><h3>Mobile Phone Detection for Mining Teleoperation Safety</h3><p>Advances in Intelligent Systems and Computing</p></div><div class="act"><a href="#">DOI</a><a href="#">Código</a></div></article>
+        <article class="pub"><span class="y">2025</span><div><h3>Perception System for Autonomous Vehicles: Object Detection, Motion Tracking, and Future Position Prediction</h3><p><strong>Günther</strong>, <strong>Cruz</strong>, <strong>Assis</strong>, Silla, <strong>Pellenz</strong>, <strong>Teixeira</strong> · IEEE ICIT</p></div><div class="act"><a href="#">DOI</a><a href="#">Código</a></div></article>
+      </div>
+    </div></section>
+  </main>
+  <footer id="contato"><div class="wrap"><strong>Laboratório de Sistemas Ciberfísicos · PPGIA / PUCPR</strong><span>PPGIA · PUCPR · Grupo no CNPq · GitHub · marco.simoes@pucpr.br</span></div></footer>
+</body>
+</html>
